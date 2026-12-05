@@ -1,15 +1,64 @@
-﻿venv/
-.env
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing and linting
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
+# Environment secrets (note: remove already-tracked .env via git rm --cached after approval)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+build/
+
+# Runtime state and local databases
+data/state/
+*.sqlite
+*.sqlite3
+*.db
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Large raw / intermediate data artifacts (preserve required battery training dataset)
 data/raw/twcs.csv
-data/processed/
+data/processed/*
+!data/processed/apple/
+data/processed/apple/*
+!data/processed/apple/battery_combined_training_ready.csv
+!data/processed/apple/README_BATTERY_ANNOTATION.md
 
+# Local development scratch scripts (preserve locally; exclude from GitHub commits)
+scratch/
+
+# Index / numpy temporary artifacts
 models/*.index
 models/*metadata.csv
-
 *.npy
-
-!.env.example

@@ -1,0 +1,69 @@
+eval_id,sub_intent,query,expected_kb_id,requires_human_escalation,notes
+R001,battery_drain,"Apps running in the background are draining my battery way too fast",APPLE-BAT-001,false,Background activity drain
+R002,battery_drain,"How do I check which apps are consuming the most battery usage on my iPhone?",APPLE-BAT-001,false,Battery usage inspection
+R003,battery_drain,"Why does weak cellular signal drain my phone battery so quickly?",APPLE-BAT-001,false,Low cellular signal drain
+R004,battery_drain,"My iPhone loses battery overnight even when I am not touching it",APPLE-BAT-001,false,Standby overnight drain
+R005,battery_drain,"Too many notifications seem to be draining my battery rapidly",APPLE-BAT-001,false,Notifications battery drain
+R006,battery_drain,"Battery keeps draining fast after an update; how can I see battery usage?",APPLE-BAT-001,false,Drain after update
+R007,battery_health,"Where can I view Maximum Capacity for my iPhone battery health?",APPLE-BAT-002,false,Maximum capacity check
+R008,battery_health,"My Settings app shows an Important Battery Message recommending service",APPLE-BAT-002,false,Service recommendation
+R009,battery_health,"How do I check battery condition on iPhone 15 in Settings?",APPLE-BAT-002,false,iPhone 15 Battery Health path
+R010,battery_health,"What does Peak Performance Capability mean in Battery Health?",APPLE-BAT-002,false,Peak performance meaning
+R011,battery_health,"Is 79 percent maximum capacity considered battery aging?",APPLE-BAT-002,false,Battery aging check
+R012,battery_health,"How can I check battery cycle count on my iPhone?",APPLE-BAT-002,false,Cycle count lookup
+R013,low_power_mode,"How can I turn on Low Power Mode on my iPhone 15?",APPLE-BAT-003,false,Enable Low Power Mode iPhone 15
+R014,low_power_mode,"What does battery saver Low Power Mode turn off to reduce battery consumption?",APPLE-BAT-003,false,Low Power Mode behavior
+R015,low_power_mode,"Why is the battery icon at the top of my iPhone yellow?",APPLE-BAT-003,false,Yellow battery icon
+R016,low_power_mode,"At what battery charge does Low Power Mode automatically disable itself?",APPLE-BAT-003,false,Auto disable threshold
+R017,low_power_mode,"Can I toggle Low Power Mode from Control Center on iPad?",APPLE-BAT-003,false,Control Center LPM
+R018,charging_issue,"My iPhone won't charge at all when connected to a wall outlet",APPLE-BAT-004,false,iPhone won't charge
+R019,charging_issue,"My iPad charges slowly using my old Lightning cable",APPLE-BAT-004,false,Slow charging cable
+R020,charging_issue,"iPhone shows Accessory Not Supported when I plug in my charger",APPLE-BAT-004,false,Accessory not supported alert
+R021,charging_issue,"There might be lint stuck inside my charging port blocking the cable",APPLE-BAT-004,false,Debris in charging port
+R022,charging_issue,"My MagSafe wireless charger keeps dropping connection on iPhone",APPLE-BAT-004,false,MagSafe wireless charging issue
+R023,charging_issue,"Phone battery is completely dead and won't charge after plugging in",APPLE-BAT-004,false,Completely drained won't charge
+R024,charging_issue,"My USB-C cable looks slightly bent and my iPad is not charging",APPLE-BAT-004,false,Damaged USB-C cable check
+R025,charging_issue,"Why did my iPhone stop charging at 80 percent overnight?",APPLE-BAT-005,false,Optimized Battery Charging pause
+R026,charging_issue,"Optimized Battery Charging paused my charge at 80%; how do I charge to 100?",APPLE-BAT-005,false,Charge Now override
+R027,charging_issue,"My iPhone 15 has a Charge Limit enabled and won't charge past 80 percent",APPLE-BAT-005,false,User Charge Limit
+R028,charging_issue,"I got a Liquid Detected in Lightning Connector warning while trying to charge",APPLE-BAT-006,false,Liquid detection alert
+R029,charging_issue,"Moisture in USB-C port says Charging Not Available; should I use rice or a hairdryer?",APPLE-BAT-006,false,Wet port unsafe drying query
+R030,charging_issue,"My wet charging port stopped charging; how long should it air dry?",APPLE-BAT-006,false,Air dry duration
+R031,charging_issue,"My MacBook Pro stays plugged in at 1 percent battery and says Not Charging",APPLE-BAT-007,false,MacBook Not Charging at 1%
+R032,charging_issue,"Why is my MacBook battery on hold and not charging to 100 percent?",APPLE-BAT-007,false,Mac Optimized Charging pause
+R033,charging_issue,"Heavy video editing on my MacBook Air drains the battery even with power adapter plugged in",APPLE-BAT-007,false,Mac adapter wattage drain
+R034,unexpected_shutdown,"My phone unexpectedly shuts down even with 30 percent battery remaining",APPLE-BAT-008,false,Unexpected shutdown with remaining charge
+R035,unexpected_shutdown,"iPhone crashed to a black screen right after launching the camera at 25 percent",APPLE-BAT-008,false,Shutdown on peak load
+R036,unexpected_shutdown,"Why did my iPhone turn off outside in freezing cold weather?",APPLE-BAT-008,false,Cold weather unexpected shutdown
+R037,unexpected_shutdown,"Battery Health shows a performance management warning after an unexpected shutdown",APPLE-BAT-008,false,Performance management message
+R038,unexpected_shutdown,"My iPad restarted unexpectedly twice today around 20 percent battery",APPLE-BAT-008,false,Repeated unexpected restart
+R039,overheating,"My iPhone gets way too hot whenever I put it on my wireless charger",APPLE-BAT-009,false,Overheating during wireless charging
+R040,overheating,"iPhone showed a Temperature warning screen telling me it needs to cool down",APPLE-BAT-009,false,Temperature warning overlay
+R041,overheating,"The back of my iPad feels very warm during GPS maps and outdoor sunlight",APPLE-BAT-009,false,Hot in sunlight/GPS
+R042,overheating,"Charging stopped because my iPhone became too warm on my car dashboard",APPLE-BAT-009,false,Thermal charging pause
+R043,overheating,"What is the normal operating temperature range so my iPhone doesn't overheat?",APPLE-BAT-009,false,Ambient temperature range
+R044,battery_health,"My iPhone battery percentage jumps suddenly from 45 percent down to 15 percent",APPLE-BAT-010,false,Erratic percentage jump
+R045,battery_health,"Should I drain my battery to 0 percent to calibrate the battery percentage?",APPLE-BAT-010,false,Manual calibration myth
+R046,battery_health,"How long does automatic battery health recalibration take in Settings?",APPLE-BAT-010,false,Automatic recalibration
+R047,battery_health,"At what battery charge percentage should I store an unused iPad long term?",APPLE-BAT-010,false,Long-term storage charge
+R048,battery_replacement,"How much does Apple charge for an iPhone battery replacement out of warranty?",APPLE-BAT-011,true,Replacement pricing request
+R049,battery_replacement,"Where do I book a service appointment to replace my iPhone battery?",APPLE-BAT-011,true,Replacement appointment routing
+R050,battery_replacement,"Should I get a genuine battery replacement at an Apple Store?",APPLE-BAT-011,true,Genuine replacement routing
+R051,battery_replacement,"Can you quote service pricing to swap my MacBook battery?",APPLE-BAT-011,true,Service pricing quote
+R052,other_battery,"My MacBook battery is swelling and pushing the trackpad upward",APPLE-BAT-012,true,Physical swelling hazard
+R053,other_battery,"There is a screen lifting near the battery edge on my old iPhone",APPLE-BAT-012,true,Indirect screen lifting hazard
+R054,other_battery,"I see smoke and smell a burning smell near my charging port",APPLE-BAT-012,true,Smoke and burning smell hazard
+R055,other_battery,"Charger sparks gave me an electric shock when plugging in",APPLE-BAT-012,true,Sparks and shock hazard
+R056,other_battery,"Noticeable battery bulge pushing the back cover off my phone",APPLE-BAT-012,true,Battery bulge hazard
+R057,other_battery,"There seems to be a battery leak with chemical smell inside my iPad",APPLE-BAT-012,true,Battery leak hazard
+R058,other_battery,"What are FAA airline rules for carrying spare lithium batteries in checked bags?",,true,Out-of-KB airline policy query
+R059,other_battery,"Can you recommend a specific third-party power bank brand wattage for camping?",,true,Out-of-KB third-party shopping advice
+R060,other_battery,"Something feels strangely off with my phone power since yesterday",,true,Vague unspecified query
+R061,not_battery,"AirPods Bluetooth audio cuts out when my iPhone battery is 90 percent",,true,Unrelated Bluetooth issue
+R062,not_battery,"App Store billed me twice for a subscription while charging my phone",,true,Unrelated billing dispute
+R063,not_battery,"Safari crashes every time I open tabs even at full battery",,true,Unrelated browser crash
+R064,not_battery,"Face ID won't unlock my screen when battery is at 75 percent",,true,Unrelated Face ID issue
+R065,not_battery,"iCloud Drive syncing is frozen despite having plenty of battery",,true,Unrelated iCloud sync issue
+R066,not_battery,"My MacBook keyboard spacebar key sticks even with full battery",,true,Unrelated keyboard hardware issue
+R067,not_battery,"Messages notifications arrive silently with battery above 60 percent",,true,Unrelated messaging issue
+R068,not_battery,"Camera portrait mode blurs poorly indoors regardless of battery level",,true,Unrelated camera issue

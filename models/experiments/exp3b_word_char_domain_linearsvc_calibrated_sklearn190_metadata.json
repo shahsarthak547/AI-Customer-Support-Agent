@@ -1,0 +1,15 @@
+{
+  "model_name": "exp3b_word_char_domain_linearsvc_calibrated_sklearn190",
+  "original_artifact": "models/experiments/exp3b_word_char_domain_linearsvc_calibrated.joblib",
+  "aligned_artifact": "models/experiments/exp3b_word_char_domain_linearsvc_calibrated_sklearn190.joblib",
+  "scikit_learn_version": "1.9.0",
+  "created_at": "2026-12-01T18:49:26.164425",
+  "train_rows": 342,
+  "locked_test_rows": 53,
+  "clean_load_version_warnings": 0,
+  "locked_test_prediction_agreement_vs_180": 1.0,
+  "locked_test_max_abs_prob_diff_vs_180": 0.0,
+  "locked_test_mean_abs_prob_diff_vs_180": 0.0,
+  "locked_test_accuracy": 0.7169811320754716,
+  "locked_test_macro_f1": 0.6285762385762386
+}

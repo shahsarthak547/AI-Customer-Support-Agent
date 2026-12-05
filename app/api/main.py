@@ -5,14 +5,22 @@ import uuid
 from contextlib import asynccontextmanager
 from os import getenv
 from dotenv import load_dotenv
-from fastapi import (Depends,FastAPI,Header,HTTPException,Request,)
+from fastapi import (Depends,FastAPI,Header,HTTPException,Request,Response,)
 from fastapi.middleware.cors import CORSMiddleware
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 from starlette.concurrency import run_in_threadpool
-from app.api.schemas import (ClassificationResponse,RetrievalCase,RetrievalResponse,SupportRequest,SupportResponse,)
+from app.api.schemas import (ClassificationResponse,ConversationTurnRequest,ConversationTurnResponse,RetrievalCase,RetrievalResponse,SupportRequest,SupportResponse,)
 from app.api.service import SupportAgentService
+from src.agent.conversation_state import (
+    ConversationClosedError,
+    ConversationConflictError,
+    ConversationExpiredError,
+    ConversationLimitError,
+    ConversationNotFoundOrAccessError,
+    ConversationStateError,
+)
 load_dotenv()
 logging.basicConfig(
     level=getenv("LOG_LEVEL", "INFO").upper(),
@@ -212,24 +220,112 @@ async def retrieve(request: Request,payload: SupportRequest,):
             status_code=500,
             detail="Historical case retrieval failed.",
         )
+def _raise_conversation_http_error(exc: ConversationStateError) -> None:
+    if isinstance(exc, ConversationNotFoundOrAccessError):
+        raise HTTPException(status_code=404, detail="Conversation not found or inaccessible.") from exc
+    if isinstance(exc, ConversationExpiredError):
+        raise HTTPException(status_code=410, detail="Conversation has expired. Please start a new request.") from exc
+    if isinstance(exc, (ConversationClosedError, ConversationConflictError)):
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    if isinstance(exc, ConversationLimitError):
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
+    raise HTTPException(status_code=400, detail="Invalid conversation request.") from exc
+
+
 @app.post(
     "/api/v1/support",
     response_model=SupportResponse,
     dependencies=[Depends(require_api_key)],
 )
 @limiter.limit("10/minute")
-async def support(request: Request,payload: SupportRequest,):
+async def support(
+    request: Request,
+    payload: SupportRequest,
+    response: Response,
+    x_conversation_owner: str | None = Header(default=None),
+):
     service = request.app.state.agent_service
+    effective_owner = payload.owner_id or x_conversation_owner
+    use_stateful = any(
+        val is not None
+        for val in (payload.conversation_id, effective_owner, payload.idempotency_key)
+    )
     try:
-        result = await run_in_threadpool(
-            service.process,
-            payload.message,
-        )
+        if use_stateful:
+            result = await run_in_threadpool(
+                service.process_turn,
+                payload.message,
+                conversation_id=payload.conversation_id,
+                owner_id=effective_owner,
+                idempotency_key=payload.idempotency_key,
+            )
+            if result.get("conversation_id"):
+                response.headers["X-Conversation-ID"] = result["conversation_id"]
+            if result.get("conversation_status"):
+                response.headers["X-Conversation-Status"] = result["conversation_status"]
+        else:
+            result = await run_in_threadpool(
+                service.process,
+                payload.message,
+            )
 
-        return SupportResponse(**result)
+        return SupportResponse(**{k: result[k] for k in SupportResponse.model_fields})
+    except ConversationStateError as exc:
+        logger.warning(
+            "Conversation state rejected | request_id=%s | error_type=%s",
+            request.state.request_id,
+            type(exc).__name__,
+        )
+        _raise_conversation_http_error(exc)
     except Exception as exc:
         logger.error(
             "Support processing failed | request_id=%s | error_type=%s",
+            request.state.request_id,
+            type(exc).__name__,
+        )
+        raise HTTPException(
+            status_code=500,
+            detail="Support processing failed. Please try again.",
+        )
+
+
+@app.post(
+    "/api/v1/support/conversations",
+    response_model=ConversationTurnResponse,
+    dependencies=[Depends(require_api_key)],
+)
+@limiter.limit("10/minute")
+async def support_conversation_turn(
+    request: Request,
+    payload: ConversationTurnRequest,
+    response: Response,
+    x_conversation_owner: str | None = Header(default=None),
+):
+    service = request.app.state.agent_service
+    effective_owner = payload.owner_id or x_conversation_owner
+    try:
+        result = await run_in_threadpool(
+            service.process_turn,
+            payload.message,
+            conversation_id=payload.conversation_id,
+            owner_id=effective_owner,
+            idempotency_key=payload.idempotency_key,
+        )
+        response.headers["X-Conversation-ID"] = result["conversation_id"]
+        response.headers["X-Conversation-Status"] = result["conversation_status"]
+        return ConversationTurnResponse(
+            **{k: result[k] for k in ConversationTurnResponse.model_fields}
+        )
+    except ConversationStateError as exc:
+        logger.warning(
+            "Conversation turn rejected | request_id=%s | error_type=%s",
+            request.state.request_id,
+            type(exc).__name__,
+        )
+        _raise_conversation_http_error(exc)
+    except Exception as exc:
+        logger.error(
+            "Conversation turn processing failed | request_id=%s | error_type=%s",
             request.state.request_id,
             type(exc).__name__,
         )

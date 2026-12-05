@@ -109,3 +109,29 @@ def test_invalid_confidence_escalates():
     )
 
     assert result["escalate"] is True
+def test_battery_replacement_question_requires_escalation():
+    result = decide_escalation(
+        intent="battery_charging",
+        classifier_confidence=0.99,
+        retrieved_cases=[{"similarity": 0.90}],
+        customer_message=(
+            "My iPhone battery health is 78%. "
+            "Should I replace my battery?"
+        ),
+    )
+
+    assert result["escalate"] is True
+    assert "replacement" in result["reason"].lower()
+
+
+def test_battery_usage_question_does_not_trigger_replacement_rule():
+    result = decide_escalation(
+        intent="battery_charging",
+        classifier_confidence=0.95,
+        retrieved_cases=[{"similarity": 0.90}],
+        customer_message=(
+            "How can I check which apps consume the most battery?"
+        ),
+    )
+
+    assert result["escalate"] is False

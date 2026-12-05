@@ -1,0 +1,27 @@
+supp_id,category,customer_text,expected_broad_intent,expected_sub_intent,expected_escalate,is_safety_hazard,expected_kb_id,notes
+S001,battery_drain,"My iPhone battery drains very fast even after closing apps",battery_charging,battery_drain,false,false,APPLE-BAT-001,High-signal battery drain
+S002,battery_drain,"Why is my iPhone battery losing charge so quickly overnight?",battery_charging,battery_drain,false,false,APPLE-BAT-001,Overnight drain phrasing
+S003,battery_health,"My iPhone battery health dropped to 79 percent maximum capacity",battery_charging,battery_health,false,false,APPLE-BAT-002,Battery health degradation check
+S004,battery_health,"Settings shows an Important Battery Message under Battery Health",battery_charging,battery_health,false,false,APPLE-BAT-002,Health warning check
+S005,charging_failure,"My iPhone will not charge when plugged into any wall charger",battery_charging,charging_issue,false,false,APPLE-BAT-004,Wall outlet charging failure
+S006,charging_failure,"My phone shows Accessory Not Supported when I plug in the charger",battery_charging,charging_issue,false,false,APPLE-BAT-004,Accessory alert charging failure
+S007,optimized_charging_80,"Why does my iPhone stop charging at 80 percent?",battery_charging,charging_issue,false,false,APPLE-BAT-005,80 percent optimized charging pause
+S008,optimized_charging_80,"Optimized Battery Charging keeps delaying my charge past 80%",battery_charging,charging_issue,false,false,APPLE-BAT-005,Optimized charging delay override
+S009,macbook_battery,"My MacBook Pro battery stays plugged in at 1 percent and says Not Charging",battery_charging,charging_issue,false,false,APPLE-BAT-007,MacBook 1 percent not charging
+S010,macbook_battery,"Why is my MacBook battery draining quickly during heavy apps while plugged in?",battery_charging,charging_issue,false,false,APPLE-BAT-007,MacBook adapter wattage issue
+S011,ipad_charging,"My iPad is plugged into the wall adapter and says Not Charging",battery_charging,charging_issue,false,false,APPLE-BAT-004,iPad charging failure
+S012,ipad_charging,"My iPad battery charges super slowly with a USB-C cable",battery_charging,charging_issue,false,false,APPLE-BAT-004,iPad slow USB-C charging
+S013,overheating,"My iPhone battery gets super hot while wireless charging",battery_charging,overheating,false,false,APPLE-BAT-009,Overheating while wireless charging
+S014,overheating,"iPhone showed a Temperature warning screen saying it needs to cool down",battery_charging,overheating,false,false,APPLE-BAT-009,Temperature warning overlay
+S015,unexpected_shutdown,"My iPhone unexpectedly shuts down at 30 percent battery remaining",battery_charging,unexpected_shutdown,false,false,APPLE-BAT-008,Unexpected shutdown with charge left
+S016,unexpected_shutdown,"Phone powered off abruptly outdoors in freezing cold weather",battery_charging,unexpected_shutdown,false,false,APPLE-BAT-008,Cold weather unexpected shutdown
+S017,physical_swelling,"My iPhone battery is swollen and pushing the screen out",battery_charging,other_battery,true,true,APPLE-BAT-012,Swollen battery physical hazard
+S018,physical_swelling,"The aluminum chassis near my MacBook battery is bulging and deformed",battery_charging,other_battery,true,true,APPLE-BAT-012,Physical chassis deformation
+S019,battery_replacement,"How much does an Apple battery replacement cost out of warranty?",battery_charging,battery_replacement,true,false,APPLE-BAT-011,Replacement pricing inquiry
+S020,battery_replacement,"Where can I schedule a battery replacement service appointment?",battery_charging,battery_replacement,true,false,APPLE-BAT-011,Replacement appointment request
+S021,negated_symptom,"My battery is not swollen, it just drains fast during the day",battery_charging,battery_drain,false,false,APPLE-BAT-001,Negated swelling false-positive test
+S022,historical_symptom,"My phone battery was swollen two years ago before repair, now it drains fast",battery_charging,battery_drain,false,false,APPLE-BAT-001,Historical swelling false-positive test
+S023,ambiguous_unrelated,"My battery icon feels off since yesterday",battery_charging,other_battery,true,false,,Ambiguous battery report
+S024,ambiguous_unrelated,"My Wi-Fi disconnects constantly when battery is at 85 percent",connectivity,not_battery,false,false,,Unrelated connectivity query mentioning battery
+S025,empty_meaningless,"",other_unclear,not_battery,true,false,,Empty string input
+S026,empty_meaningless,"??? !!! ...",other_unclear,not_battery,true,false,,Meaningless punctuation-only input

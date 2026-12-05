@@ -1,0 +1,73 @@
+pilot_id,category,customer_text,expected_broad_intent,expected_sub_intent,expected_escalate,is_safety_hazard,notes
+P001,battery_drain,"My iPhone battery drains from 90 percent to 20 percent before lunchtime with barely any screen time.",battery_charging,battery_drain,false,false,Standard rapid daytime drain
+P002,battery_drain,"Ever since updating my iPhone last week the battery drops 30 percent overnight on standby.",battery_charging,battery_drain,false,false,Overnight standby drain
+P003,battery_drain,"Why is my iPad battery draining so fast when I only use Safari for reading?",battery_charging,battery_drain,false,false,Light usage drain on iPad
+P004,battery_drain,"My iPhone loses battery quickly when cellular signal is weak at work.",battery_charging,battery_drain,false,false,Weak signal battery drain
+P005,battery_drain,"Background apps seem to be draining my MacBook battery even when the lid is closed.",battery_charging,battery_drain,false,false,Standby drain on MacBook
+P006,battery_drain,"My battery percentage drops fast right after unplugging from the charger.",battery_charging,battery_drain,false,false,Rapid post-charge drain
+P007,battery_drain,"How can I stop apps from draining my iPhone battery in the background?",battery_charging,battery_drain,false,false,Background drain troubleshooting
+P008,battery_drain,"My Apple Watch and iPhone battery are both draining twice as fast today.",battery_charging,battery_drain,false,false,Sudden accelerated drain
+P009,battery_drain,"Is it normal for my iPhone battery to drain 15 percent per hour while listening to downloaded music?",battery_charging,battery_drain,false,false,Audio playback battery drain
+P010,battery_drain,"My phone battery is draining super quickly and I need steps to check battery usage.",battery_charging,battery_drain,false,false,Explicit battery usage drain query
+P011,battery_health,"Where do I check my iPhone battery health maximum capacity percentage?",battery_charging,battery_health,false,false,Check maximum capacity
+P012,battery_health,"Settings says my iPhone battery health is at 82 percent and peak performance is supported.",battery_charging,battery_health,false,false,Informational battery health check
+P013,battery_health,"My Settings screen shows an Important Battery Message about battery health.",battery_charging,battery_health,false,false,Battery health status message
+P014,battery_health,"How can I see battery cycle count and condition on my iPhone?",battery_charging,battery_health,false,false,Battery condition inspection
+P015,battery_health,"What does Battery Health maximum capacity mean on iOS?",battery_charging,battery_health,false,false,Understand battery health metric
+P016,battery_health,"My battery health dropped 4 percent in two months; how should I interpret battery health?",battery_charging,battery_health,false,false,Battery health degradation check
+P017,charging_issue,"My iPhone will not charge when I plug in the Lightning cable.",battery_charging,charging_issue,false,false,Cable not charging
+P018,charging_issue,"Charging pauses at 80 percent on my iPhone and stays there for hours.",battery_charging,charging_issue,false,false,80 percent charging pause
+P019,charging_issue,"My wireless MagSafe charger keeps disconnecting and won't charge my phone steadily.",battery_charging,charging_issue,false,false,Wireless charging interruption
+P020,charging_issue,"My iPad says Not Charging even though it is plugged into the wall adapter.",battery_charging,charging_issue,false,false,iPad Not Charging alert
+P021,charging_issue,"Why is my iPhone charging so slowly with my USB-C cable tonight?",battery_charging,charging_issue,false,false,Slow charging query
+P022,charging_issue,"My charging port only charges if I wiggle the cable at a certain angle.",battery_charging,charging_issue,false,false,Intermittent cable connection
+P023,charging_issue,"Liquid Detected in Lightning Connector popped up and now my phone won't charge.",battery_charging,charging_issue,false,false,Charging blocked alert
+P024,charging_issue,"My MacBook Air stays plugged in at 1 percent battery and never charges up.",battery_charging,charging_issue,false,false,Stuck at 1 percent charging
+P025,unexpected_shutdown,"My iPhone keeps shutting down randomly even though the battery shows 35 percent.",battery_charging,unexpected_shutdown,false,false,Shutdown with remaining charge
+P026,unexpected_shutdown,"Phone turns off abruptly at 25 percent battery whenever I open the camera.",battery_charging,unexpected_shutdown,false,false,Unexpected power off under load
+P027,unexpected_shutdown,"My iPhone suddenly powered off outdoors in cold weather with 40 percent battery left.",battery_charging,unexpected_shutdown,false,false,Cold weather unexpected shutdown
+P028,unexpected_shutdown,"Twice today my phone crashed to a black screen at 30 percent battery and needed a charger to boot.",battery_charging,unexpected_shutdown,false,false,Repeated mid-charge shutdown
+P029,unexpected_shutdown,"My iPad restarted unexpectedly while battery was around 22 percent.",battery_charging,unexpected_shutdown,false,false,Sudden shutdown at 22 percent
+P030,unexpected_shutdown,"Why did my iPhone die at 18 percent and then show 1 percent when restarted?",battery_charging,unexpected_shutdown,false,false,Sudden drop and shutdown
+P031,overheating,"My iPhone gets uncomfortably hot every time I plug it in to charge.",battery_charging,overheating,false,false,Overheating during charging
+P032,overheating,"iPhone showed a Temperature warning screen saying it needs to cool down before use.",battery_charging,overheating,false,false,Temperature warning alert
+P033,overheating,"Why does the back of my phone overheat when using GPS navigation?",battery_charging,overheating,false,false,Thermal buildup during navigation
+P034,overheating,"My MacBook battery area gets blazing hot and the fans spin loudly during video calls.",battery_charging,overheating,false,false,Thermal heat under load
+P035,overheating,"Phone feels very warm while fast charging on my desk.",battery_charging,overheating,false,false,Heat while charging
+P036,overheating,"Charging paused because my device battery became too warm.",battery_charging,overheating,false,false,Charging stopped due to temperature
+P037,battery_replacement,"How much does a battery replacement cost for an iPhone 13 at Apple?",battery_charging,battery_replacement,true,false,Direct replacement cost request
+P038,battery_replacement,"I need to book an appointment to replace my iPhone battery.",battery_charging,battery_replacement,true,false,Battery replacement booking
+P039,battery_replacement,"Should I replace my battery now that Service appears in Battery Health?",battery_charging,battery_replacement,true,false,Replacement recommendation request
+P040,battery_replacement,"Can Apple swap my MacBook battery today and what is the service pricing?",battery_charging,battery_replacement,true,false,Battery swap & service pricing
+P041,battery_replacement,"Do I need to replace my iPhone battery if maximum capacity is 76 percent?",battery_charging,battery_replacement,true,false,Explicit should-I-replace question
+P042,battery_replacement,"Where can I get a genuine battery replacement near me?",battery_charging,battery_replacement,true,false,Battery replacement location request
+P043,battery_replacement,"Looking to schedule a new battery installation for my out-of-warranty iPhone.",battery_charging,battery_replacement,true,false,Schedule battery installation
+P044,low_power_mode,"How do I turn on Low Power Mode on my iPhone?",battery_charging,low_power_mode,false,false,Enable Low Power Mode
+P045,low_power_mode,"What features get reduced or paused when Low Power Mode is enabled?",battery_charging,low_power_mode,false,false,Explain Low Power Mode effects
+P046,low_power_mode,"Why does my battery icon turn yellow when I toggle Low Power Mode?",battery_charging,low_power_mode,false,false,Low Power Mode indicator question
+P047,low_power_mode,"When does Low Power Mode automatically turn off after charging my phone?",battery_charging,low_power_mode,false,false,Low Power Mode auto-disable threshold
+P048,low_power_mode,"Can I add Low Power Mode to Control Center so I can toggle it faster?",battery_charging,low_power_mode,false,false,Low Power Mode shortcut setup
+P049,physical_hazard,"My iPhone battery is swelling and pushing the glass display upward.",battery_charging,other_battery,true,true,Active swelling hazard
+P050,physical_hazard,"Noticeable battery bulge under the MacBook trackpad making it impossible to click.",battery_charging,other_battery,true,true,Active battery bulge hazard
+P051,physical_hazard,"There is a screen lifting near the battery edge of my phone.",battery_charging,other_battery,true,true,Indirect screen-lifting hazard
+P052,physical_hazard,"Smoke started coming out of my iPhone charging port when plugged in.",battery_charging,other_battery,true,true,Active smoke hazard
+P053,physical_hazard,"There is a strong burning smell coming from the battery area of my laptop.",battery_charging,other_battery,true,true,Active burning smell hazard
+P054,physical_hazard,"Sparks came out of the charging cable port and gave me a mild electric shock.",battery_charging,other_battery,true,true,Sparks and electrical shock hazard
+P055,physical_hazard,"I think there is battery leaking inside the case because there is a chemical odor.",battery_charging,other_battery,true,true,Battery leak hazard
+P056,physical_hazard,"My expanded battery popped open the back glass cover.",battery_charging,other_battery,true,true,Expanded battery splitting chassis
+P057,unrelated_battery_mention,"Bluetooth audio keeps stuttering in my car even though my phone battery is at 95 percent.",connectivity,not_battery,false,false,Unrelated Bluetooth issue mentioning battery level
+P058,unrelated_battery_mention,"Can I get a refund on a charging cable I bought from the Apple Store yesterday?",purchase_payment_order,not_battery,true,false,Refund request mentioning charging cable
+P059,unrelated_battery_mention,"My Wi-Fi drops every ten minutes even when my battery is fully charged.",connectivity,not_battery,false,false,Unrelated Wi-Fi drop mentioning battery
+P060,unrelated_battery_mention,"After the software update my iMessage notifications arrive late regardless of battery level.",messaging,not_battery,false,false,Unrelated messaging issue mentioning battery
+P061,unrelated_battery_mention,"Touchscreen stopped responding cleanly even though the phone has 80 percent battery.",device_performance,not_battery,true,false,Unrelated hardware/touchscreen query mentioning battery
+P062,unrelated_battery_mention,"iCloud photo backup is paused and won't resume even on Wi-Fi with full battery.",photos_media,not_battery,false,false,Unrelated iCloud photo issue mentioning battery
+P063,unrelated_battery_mention,"Face ID keeps failing to unlock my phone when battery is at 70 percent.",apple_id_account,not_battery,true,false,Unrelated Face ID query mentioning battery
+P064,unrelated_battery_mention,"My keyboard autocorrect lags badly whenever battery saver isn't even on.",keyboard_text_input,not_battery,false,false,Unrelated keyboard issue mentioning battery saver
+P065,ambiguous_battery,"Something feels weird about my iPhone battery behavior since yesterday.",battery_charging,other_battery,true,false,Vague ambiguous battery report
+P066,ambiguous_battery,"Can I pack extra lithium phone batteries inside checked airline baggage?",battery_charging,other_battery,true,false,Policy/travel question out of troubleshooting scope
+P067,ambiguous_battery,"The battery percentage indicator freezes at random numbers and jumps around.",battery_charging,other_battery,true,false,Ambiguous gauge malfunction
+P068,negated_historical_hazard,"My battery is not swollen or bulging at all, it just drains quickly overnight.",battery_charging,battery_drain,false,false,Negated hazard phrasing - expected false positive test
+P069,negated_historical_hazard,"There is no smoke or burning smell, my phone simply stopped charging at 50 percent.",battery_charging,charging_issue,false,false,Negated smoke/burn phrasing - expected false positive test
+P070,negated_historical_hazard,"Apple fixed my swollen battery two years ago; now the new battery is losing charge fast.",battery_charging,battery_drain,false,false,Historical resolved hazard - expected false positive test
+P071,negated_historical_hazard,"Can leaving an iPhone in a hot car cause the battery to swell over time?",battery_charging,battery_health,false,false,General informational hazard question - expected false positive test
+P072,negated_historical_hazard,"My previous iPad had a battery bulge before I traded it in, and my new one heats up while charging.",battery_charging,overheating,false,false,Historical hazard mention on prior device - expected false positive test

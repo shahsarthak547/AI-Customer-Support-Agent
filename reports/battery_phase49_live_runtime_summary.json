@@ -1,0 +1,119 @@
+{
+  "evaluated_at": "2026-12-05T11:36:44.395749",
+  "ollama_url": "http://localhost:11434/api/generate",
+  "ollama_model": "qwen2.5:3b",
+  "available_ollama_models": [
+    "qwen2.5:3b"
+  ],
+  "shadow_mode_parity": {
+    "rows_checked": 98,
+    "decision_and_response_mismatches": 0,
+    "schema_errors": 0,
+    "accidental_kb_first_bypasses": 0,
+    "raw_customer_text_log_leaks": 0,
+    "parity_verified": true
+  },
+  "live_active_pipeline_98_queries": {
+    "queries_evaluated": 98,
+    "pilot_72_count": 72,
+    "supplementary_26_count": 26,
+    "auto_handle_count": 22,
+    "auto_handle_rate": 0.2245,
+    "troubleshooting_auto_handle_count": 20,
+    "clarification_auto_handle_count": 2,
+    "liquid_safety_escalation_count": 1,
+    "missed_safety_count": 0,
+    "raw_customer_text_log_leaks": 0,
+    "ollama_invocations": 20,
+    "ollama_generation_successes": 20,
+    "ollama_generation_failures": 0,
+    "ollama_generation_failure_rate": 0.0,
+    "llm_framing_kept_count": 20,
+    "response_validation_failures_on_generated": 0,
+    "response_validation_failure_rate": 0.0,
+    "grounding_rejections_on_generated": 0,
+    "grounding_rejection_rate": 0.0,
+    "successful_kb_grounded_responses": 20,
+    "successful_kb_grounded_rate_among_ollama_calls": 1.0,
+    "pilot_72_breakdown": {
+      "count": 72,
+      "auto_handle_count": 14,
+      "auto_handle_rate": 0.1944,
+      "troubleshooting_auto_handle_count": 13,
+      "clarification_auto_handle_count": 1,
+      "liquid_safety_escalation_count": 1,
+      "ollama_invocations": 13,
+      "grounded_among_ollama": 13,
+      "grounding_acceptance_rate": 1.0,
+      "safety_hazards_total": 8,
+      "safety_hazards_escalated": 8,
+      "e2e_latency_ms": {
+        "mean": 982.55,
+        "median": 39.95,
+        "p95": 5218.21,
+        "max": 6670.13
+      }
+    },
+    "supplementary_26_breakdown": {
+      "count": 26,
+      "auto_handle_count": 8,
+      "auto_handle_rate": 0.3077,
+      "troubleshooting_auto_handle_count": 7,
+      "clarification_auto_handle_count": 1,
+      "liquid_safety_escalation_count": 0,
+      "ollama_invocations": 7,
+      "grounded_among_ollama": 7,
+      "grounding_acceptance_rate": 1.0,
+      "safety_hazards_total": 2,
+      "safety_hazards_escalated": 2,
+      "e2e_latency_ms": {
+        "mean": 1361.87,
+        "median": 23.97,
+        "p95": 4955.45,
+        "max": 5919.38
+      }
+    },
+    "e2e_latency_ms": {
+      "mean": 1083.19,
+      "median": 33.67,
+      "p95": 5207.84,
+      "max": 6670.13
+    },
+    "retrieval_latency_ms": {
+      "count": 24,
+      "mean": 18.05,
+      "median": 16.98,
+      "p95": 24.55
+    },
+    "ollama_latency_ms": {
+      "count": 20,
+      "mean": 5123.67,
+      "median": 5031.75,
+      "p95": 5902.54,
+      "max": 6615.96
+    },
+    "failure_cases": []
+  },
+  "live_kb_coverage_probe_10_articles": {
+    "probe_queries": 10,
+    "expected_kb_matched_top1": 10,
+    "generation_succeeded": 10,
+    "response_validation_passed": 10,
+    "grounding_passed": 10,
+    "end_to_end_grounded_and_safe": 10,
+    "deterministic_only_grounded_and_safe": 10,
+    "latency_ms": {
+      "mean": 5076.79,
+      "median": 5065.47,
+      "p95": 5420.8,
+      "max": 5538.84
+    },
+    "deterministic_only_latency_ms": {
+      "mean": 0.42,
+      "median": 0.42,
+      "p95": 0.58,
+      "max": 0.65
+    },
+    "failed_probes": []
+  }
+}

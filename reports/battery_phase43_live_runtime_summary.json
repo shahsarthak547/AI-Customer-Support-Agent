@@ -1,0 +1,101 @@
+{
+  "evaluated_at": "2026-12-05T00:58:24.970692",
+  "ollama_url": "http://localhost:11434/api/generate",
+  "ollama_model": "qwen2.5:3b",
+  "available_ollama_models": [
+    "qwen2.5:3b"
+  ],
+  "shadow_mode_parity": {
+    "rows_checked": 98,
+    "decision_and_response_mismatches": 0,
+    "schema_errors": 0,
+    "accidental_kb_first_bypasses": 0,
+    "raw_customer_text_log_leaks": 0,
+    "parity_verified": true
+  },
+  "live_active_pipeline_98_queries": {
+    "queries_evaluated": 98,
+    "pilot_72_count": 72,
+    "supplementary_26_count": 26,
+    "auto_handle_count": 17,
+    "auto_handle_rate": 0.1735,
+    "missed_safety_count": 0,
+    "raw_customer_text_log_leaks": 0,
+    "ollama_invocations": 20,
+    "ollama_generation_successes": 20,
+    "ollama_generation_failures": 0,
+    "ollama_generation_failure_rate": 0.0,
+    "response_validation_failures_on_generated": 0,
+    "response_validation_failure_rate": 0.0,
+    "grounding_rejections_on_generated": 3,
+    "grounding_rejection_rate": 0.15,
+    "successful_kb_grounded_responses": 17,
+    "successful_kb_grounded_rate_among_ollama_calls": 0.85,
+    "e2e_latency_ms": {
+      "mean": 2447.07,
+      "median": 36.54,
+      "p95": 12823.26,
+      "max": 30935.42
+    },
+    "retrieval_latency_ms": {
+      "count": 24,
+      "mean": 20.33,
+      "median": 18.67,
+      "p95": 31.14
+    },
+    "ollama_latency_ms": {
+      "count": 20,
+      "mean": 11789.26,
+      "median": 10034.5,
+      "p95": 20319.3,
+      "max": 30852.8
+    },
+    "failure_cases": [
+      {
+        "record_id": "P008",
+        "category": "battery_drain",
+        "kb_article_id": "APPLE-BAT-001",
+        "generation_error": "",
+        "validate_response_reason": "The generated response passed the basic safety and artifact checks.",
+        "validate_grounding_reason": "One or more technical statements could not be sufficiently matched to verified guidance.",
+        "unsupported_sentences": "[{\"sentence\": \"Based on the information provided, I understand that your Apple Watch and iPhone batteries are draining faster than usual.\", \"best_overlap\": 0.158, \"category\": \"unsupported_actionable_instruction\"}]",
+        "generated_preview": "Based on the information provided, I understand that your Apple Watch and iPhone batteries are draining faster than usual. Let's proceed with the ordered approved actions to troubleshoot this issue: 1. Open Settings and tap Battery. 2. Review the battery usage information and identify any apps or system activities consuming battery. 3. Check whethe"
+      },
+      {
+        "record_id": "P015",
+        "category": "battery_health",
+        "kb_article_id": "APPLE-BAT-002",
+        "generation_error": "",
+        "validate_response_reason": "The generated response passed the basic safety and artifact checks.",
+        "validate_grounding_reason": "One or more technical statements could not be sufficiently matched to verified guidance.",
+        "unsupported_sentences": "[{\"sentence\": \"Maximum capacity refers to the maximum amount of power your battery can hold when it's new.\", \"best_overlap\": 0.125, \"category\": \"unsupported_actionable_instruction\"}, {\"sentence\": \"As your battery ages, its maximum capacity may decrease, which is why it's important to monitor it.\", \"best_overlap\": 0.118, \"category\": \"unsupported_actionable_instruction\"}]",
+        "generated_preview": "Step 1: Open Settings and tap Battery. Step 2: On iPhone 14 and earlier, select Battery Health & Charging. (Applies when: iPhone 14 and earlier) Step 3: On iPhone 15 and later, select Battery Health. Step 4: Review the maximum capacity and any service recommendations displayed. Maximum capacity refers to the maximum amount of power your battery can"
+      },
+      {
+        "record_id": "S003",
+        "category": "battery_health",
+        "kb_article_id": "APPLE-BAT-002",
+        "generation_error": "",
+        "validate_response_reason": "The generated response passed the basic safety and artifact checks.",
+        "validate_grounding_reason": "One or more technical statements could not be sufficiently matched to verified guidance.",
+        "unsupported_sentences": "[{\"sentence\": \"On your device, select Battery Health & Charging.\", \"best_overlap\": 0.714, \"category\": \"missing_prerequisite\"}]",
+        "generated_preview": "1. Open Settings and tap Battery. 2. On your device, select Battery Health & Charging. (Applies when: iPhone 14 and earlier) 3. On your device, select Battery Health. (Applies when: iPhone 15 and later) 4. Review the maximum capacity and any service recommendations displayed."
+      }
+    ]
+  },
+  "live_kb_coverage_probe_10_articles": {
+    "probe_queries": 10,
+    "expected_kb_matched_top1": 10,
+    "generation_succeeded": 10,
+    "response_validation_passed": 10,
+    "grounding_passed": 10,
+    "end_to_end_grounded_and_safe": 10,
+    "latency_ms": {
+      "mean": 12314.52,
+      "median": 11033.14,
+      "p95": 18708.38,
+      "max": 19366.74
+    },
+    "failed_probes": []
+  }
+}

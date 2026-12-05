@@ -1,0 +1,56 @@
+{
+  "model_name": "exp3b_word_char_domain_linearsvc_calibrated",
+  "base_artifact": "models/experiments/exp3b_word_char_domain_linearsvc_portable.joblib",
+  "calibrated_artifact": "models/experiments/exp3b_word_char_domain_linearsvc_calibrated.joblib",
+  "trained_at": "2026-12-01T17:13:10.613091",
+  "scikit_learn_version": "1.8.0",
+  "calibration_method": "sigmoid",
+  "ensemble": false,
+  "calibration_cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+  "outer_cv_protocol": "Outer 5-fold StratifiedKFold on 342 training rows; inner StratifiedKFold n_splits=min(5, min_class_count)=4",
+  "train_rows": 342,
+  "locked_test_rows": 53,
+  "train_class_distribution": {
+    "battery_drain": 80,
+    "not_battery": 117,
+    "charging_issue": 38,
+    "other_battery": 5,
+    "battery_health": 20,
+    "unexpected_shutdown": 15,
+    "low_power_mode": 15,
+    "overheating": 31,
+    "battery_replacement": 21
+  },
+  "classes": [
+    "battery_drain",
+    "battery_health",
+    "battery_replacement",
+    "charging_issue",
+    "low_power_mode",
+    "not_battery",
+    "other_battery",
+    "overheating",
+    "unexpected_shutdown"
+  ],
+  "brier_score_formula": "(1 / N) * sum_i sum_k (p_{ik} - y_{ik})^2 over K=9 classes (range [0, 2])",
+  "outer_cv_summary": {
+    "uncalibrated_accuracy": 0.7456140350877193,
+    "uncalibrated_macro_f1": 0.6449905932082494,
+    "calibrated_accuracy": 0.7368421052631579,
+    "calibrated_macro_f1": 0.6146738115741006,
+    "calibrated_log_loss": 0.7987220911723927,
+    "calibrated_brier_score": 0.37642092178105385,
+    "calibrated_top1_ece": 0.06859922631606702
+  },
+  "locked_test_final_evaluation": {
+    "uncalibrated_accuracy": 0.6792452830188679,
+    "uncalibrated_macro_f1": 0.611296604629938,
+    "uncalibrated_weighted_f1": 0.6574756899285201,
+    "calibrated_accuracy": 0.7169811320754716,
+    "calibrated_macro_f1": 0.6285762385762386,
+    "calibrated_weighted_f1": 0.6950534999591602,
+    "calibrated_log_loss": 0.8825777651849526,
+    "calibrated_brier_score": 0.42421975236014486,
+    "calibrated_top1_ece": 0.05526920223496069
+  }
+}

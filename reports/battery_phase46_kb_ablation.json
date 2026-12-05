@@ -1,0 +1,306 @@
+{
+  "available_local_ollama_models": [
+    "qwen2.5:3b"
+  ],
+  "alternative_models_present": [],
+  "ablation": {
+    "kb_only_k0": {
+      "queries": 10,
+      "grounding_pass_count": 9,
+      "grounding_acceptance_rate": 0.9,
+      "unsupported_instruction_rate": 0.1,
+      "mean_prompt_tokens": 635.0,
+      "mean_eval_tokens": 84.9,
+      "mean_wall_ms": 13706.76,
+      "median_wall_ms": 10759.65,
+      "p95_wall_ms": 26114.24,
+      "rows": [
+        {
+          "id": "K01",
+          "expected_kb": "APPLE-BAT-001",
+          "prompt_tokens": 541,
+          "eval_tokens": 89,
+          "wall_ms": 28455.3,
+          "response_ok": true,
+          "grounding_ok": true,
+          "passed_all": true,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [],
+          "response_preview": "To help with your issue, please follow these steps: 1. Open Settings. 2. Tap Battery. 3. Review the battery usage information and identify any apps or system activities that might be consuming battery. 4. Check if any app has unusually high background activity. 5. Consider whether low cellular signa"
+        },
+        {
+          "id": "K02",
+          "expected_kb": "APPLE-BAT-002",
+          "prompt_tokens": 657,
+          "eval_tokens": 53,
+          "wall_ms": 9469.31,
+          "response_ok": true,
+          "grounding_ok": true,
+          "passed_all": true,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [],
+          "response_preview": "To check your iPhone battery health maximum capacity percentage, open Settings and tap Battery. On iPhone 14 and earlier, select Battery Health & Charging. On iPhone 15 and later, select Battery Health. Review the maximum capacity and any service recommendations displayed."
+        },
+        {
+          "id": "K03",
+          "expected_kb": "APPLE-BAT-003",
+          "prompt_tokens": 577,
+          "eval_tokens": 82,
+          "wall_ms": 10273.07,
+          "response_ok": true,
+          "grounding_ok": true,
+          "passed_all": true,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [],
+          "response_preview": "To turn on Low Power Mode on your iPhone, follow these steps: 1. Open the Settings app. 2. Tap Battery. 3. If you are using an iPhone 14 or earlier, tap Low Power Mode. 4. If you are using an iPhone 15 or later, tap Power Mode, then tap Low Power Mode. 5. Toggle the switch to turn on Low Power Mode."
+        },
+        {
+          "id": "K04",
+          "expected_kb": "APPLE-BAT-004",
+          "prompt_tokens": 882,
+          "eval_tokens": 153,
+          "wall_ms": 23252.95,
+          "response_ok": true,
+          "grounding_ok": true,
+          "passed_all": true,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [],
+          "response_preview": "To troubleshoot your iPhone not charging, please follow these steps: 1. Plug the device into a working wall power outlet using an undamaged Apple-certified cable and USB power adapter. 2. Inspect the charging cable and adapter for any breakage or bent prongs. Stop using any damaged accessories. 3. C"
+        },
+        {
+          "id": "K05",
+          "expected_kb": "APPLE-BAT-005",
+          "prompt_tokens": 586,
+          "eval_tokens": 111,
+          "wall_ms": 12501.79,
+          "response_ok": true,
+          "grounding_ok": true,
+          "passed_all": true,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [],
+          "response_preview": "Your iPhone stopped charging at 80 percent overnight because of Optimized Battery Charging. This feature delays charging past 80 percent based on your daily charging routine to reduce battery wear. If you need a full charge sooner, you can touch and hold the Lock Screen notification and tap \"Charge "
+        },
+        {
+          "id": "K06",
+          "expected_kb": "APPLE-BAT-006",
+          "prompt_tokens": 583,
+          "eval_tokens": 66,
+          "wall_ms": 9772.56,
+          "response_ok": true,
+          "grounding_ok": true,
+          "passed_all": true,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [],
+          "response_preview": "Please disconnect the charging cable from your iPhone and unplug the adapter from power immediately. Gently tap the iPhone with the charging connector facing down against your hand to remove any excess liquid. Allow up to 24 hours for the connector to dry completely before charging again. Do not use"
+        },
+        {
+          "id": "K07",
+          "expected_kb": "APPLE-BAT-007",
+          "prompt_tokens": 763,
+          "eval_tokens": 95,
+          "wall_ms": 14108.1,
+          "response_ok": true,
+          "grounding_ok": true,
+          "passed_all": true,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [],
+          "response_preview": "Please check that the power adapter, cable, and wall outlet are undamaged and securely connected, and verify the adapter wattage matches your Mac. If the adapter is not the issue, close any intensive apps and move the Mac to a cool, well-ventilated surface. If the issue persists, restart your Mac or"
+        },
+        {
+          "id": "K08",
+          "expected_kb": "APPLE-BAT-008",
+          "prompt_tokens": 592,
+          "eval_tokens": 65,
+          "wall_ms": 9704.11,
+          "response_ok": true,
+          "grounding_ok": false,
+          "passed_all": false,
+          "has_unsupported_instruction": true,
+          "unsupported_sentences": [
+            {
+              "sentence": "If you have not already done so, update your device software to the latest release.",
+              "best_overlap": 0.533,
+              "category": "unsupported_instruction"
+            }
+          ],
+          "response_preview": "To help with this issue, please open Settings, tap Battery, and check Battery Health (or Battery Health & Charging) to inspect Maximum Capacity and Peak Performance Capability. If you have not already done so, update your device software to the latest release. If unexpected shutdowns continue, pleas"
+        },
+        {
+          "id": "K09",
+          "expected_kb": "APPLE-BAT-009",
+          "prompt_tokens": 585,
+          "eval_tokens": 82,
+          "wall_ms": 11246.22,
+          "response_ok": true,
+          "grounding_ok": true,
+          "passed_all": true,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [],
+          "response_preview": "If your iPhone shows a temperature warning during charging, please stop using processor-intensive apps, close background tasks, and unplug the device from any charger. Remove any protective cases and move the device to a cooler environment between 0 and 35 degrees Celsius. If the warning persists, t"
+        },
+        {
+          "id": "K10",
+          "expected_kb": "APPLE-BAT-010",
+          "prompt_tokens": 584,
+          "eval_tokens": 53,
+          "wall_ms": 8284.18,
+          "response_ok": true,
+          "grounding_ok": true,
+          "passed_all": true,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [],
+          "response_preview": "Modern Apple devices automatically recalibrate maximum capacity and peak performance reporting during regular daily charge cycles. Please update your device software to the latest release and review Settings > Battery to inspect Battery Health and app usage. If the issue persists, contact Apple Supp"
+        }
+      ]
+    },
+    "kb_plus_1_hist_k1": {
+      "queries": 10,
+      "grounding_pass_count": 9,
+      "grounding_acceptance_rate": 0.9,
+      "unsupported_instruction_rate": 0.0,
+      "mean_prompt_tokens": 747.6,
+      "mean_eval_tokens": 103.6,
+      "mean_wall_ms": 14952.47,
+      "median_wall_ms": 13543.22,
+      "p95_wall_ms": 20812.08,
+      "rows": [
+        {
+          "id": "K01",
+          "expected_kb": "APPLE-BAT-001",
+          "prompt_tokens": 673,
+          "eval_tokens": 61,
+          "wall_ms": 10640.02,
+          "response_ok": true,
+          "grounding_ok": true,
+          "passed_all": true,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [],
+          "response_preview": "- Open Settings and tap Battery. - Review the battery usage information and identify apps or system activities consuming battery. - Check whether an app has unusually high background activity. - Consider whether low cellular signal or notifications contribute to battery usage. - Update your software"
+        },
+        {
+          "id": "K02",
+          "expected_kb": "APPLE-BAT-002",
+          "prompt_tokens": 743,
+          "eval_tokens": 56,
+          "wall_ms": 11621.17,
+          "response_ok": true,
+          "grounding_ok": true,
+          "passed_all": true,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [],
+          "response_preview": "To check your iPhone battery health maximum capacity percentage, open the Settings app, then tap Battery. On iPhone 14 and earlier, select Battery Health & Charging. On iPhone 15 and later, select Battery Health. Review the maximum capacity and any service recommendations displayed."
+        },
+        {
+          "id": "K03",
+          "expected_kb": "APPLE-BAT-003",
+          "prompt_tokens": 689,
+          "eval_tokens": 61,
+          "wall_ms": 10958.2,
+          "response_ok": true,
+          "grounding_ok": true,
+          "passed_all": true,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [],
+          "response_preview": "To turn on Low Power Mode on your iPhone, follow these steps: - On iPhone 14 and earlier, open Settings, tap Battery, and select Low Power Mode. - On iPhone 15 and later, open Settings, tap Battery, select Power Mode, and select Low Power Mode."
+        },
+        {
+          "id": "K04",
+          "expected_kb": "APPLE-BAT-004",
+          "prompt_tokens": 1001,
+          "eval_tokens": 184,
+          "wall_ms": 19814.56,
+          "response_ok": true,
+          "grounding_ok": false,
+          "passed_all": false,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [
+            {
+              "sentence": "Leave the device connected to power for at least 30 minutes, then perform a force restart by holding the Sleep/Wake button and the Volume Down button at the same time for 15 seconds.",
+              "best_overlap": 0.0,
+              "category": "unsupported_numeric_or_version"
+            }
+          ],
+          "response_preview": "I understand your issue with your iPhone not charging when plugged into a wall outlet. Let's try the following steps: 1. Plug the device into a different working wall power outlet using an undamaged Apple-certified cable and USB power adapter. 2. Inspect the charging cable and adapter for any breaka"
+        },
+        {
+          "id": "K05",
+          "expected_kb": "APPLE-BAT-005",
+          "prompt_tokens": 696,
+          "eval_tokens": 117,
+          "wall_ms": 18514.07,
+          "response_ok": true,
+          "grounding_ok": true,
+          "passed_all": true,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [],
+          "response_preview": "If your iPhone stopped charging at 80 percent overnight, it might be due to Optimized Battery Charging. This feature delays charging past 80 percent based on your daily charging routine to reduce battery wear. If you need a full charge sooner, you can touch and hold the Lock Screen notification and "
+        },
+        {
+          "id": "K06",
+          "expected_kb": "APPLE-BAT-006",
+          "prompt_tokens": 697,
+          "eval_tokens": 143,
+          "wall_ms": 21628.24,
+          "response_ok": true,
+          "grounding_ok": true,
+          "passed_all": true,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [],
+          "response_preview": "I understand that you are experiencing a liquid detected alert in the charging port of your iPhone. Please follow these steps: 1. Disconnect the charging cable from your iPhone and unplug the adapter from power immediately. 2. Hold the iPhone with the charging connector facing down and gently tap it"
+        },
+        {
+          "id": "K07",
+          "expected_kb": "APPLE-BAT-007",
+          "prompt_tokens": 859,
+          "eval_tokens": 171,
+          "wall_ms": 19197.33,
+          "response_ok": true,
+          "grounding_ok": true,
+          "passed_all": true,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [],
+          "response_preview": "To help troubleshoot your MacBook Pro not charging, please follow these steps: 1. Ensure that the power adapter, cable, and wall outlet are undamaged and securely connected. 2. Check the power adapter wattage to make sure it matches your MacBook Pro. 3. Open System Settings and select Battery to che"
+        },
+        {
+          "id": "K08",
+          "expected_kb": "APPLE-BAT-008",
+          "prompt_tokens": 701,
+          "eval_tokens": 110,
+          "wall_ms": 14360.96,
+          "response_ok": true,
+          "grounding_ok": true,
+          "passed_all": true,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [],
+          "response_preview": "If your iPhone unexpectedly shuts down at 30 percent battery remaining, please follow these steps: 1. Open Settings. 2. Tap Battery. 3. Check Battery Health (or Battery Health & Charging) to inspect Maximum Capacity and Peak Performance Capability. 4. If the shutdown happened in very cold weather, b"
+        },
+        {
+          "id": "K09",
+          "expected_kb": "APPLE-BAT-009",
+          "prompt_tokens": 712,
+          "eval_tokens": 81,
+          "wall_ms": 12725.49,
+          "response_ok": true,
+          "grounding_ok": true,
+          "passed_all": true,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [],
+          "response_preview": "If your iPhone shows a temperature warning while charging, please follow these steps: 1. Stop using any processor-intensive apps and close background tasks. 2. Unplug the device from the charger. 3. Allow the device to cool down for a few minutes. 4. Once it has cooled down, you can try charging you"
+        },
+        {
+          "id": "K10",
+          "expected_kb": "APPLE-BAT-010",
+          "prompt_tokens": 705,
+          "eval_tokens": 52,
+          "wall_ms": 10064.69,
+          "response_ok": true,
+          "grounding_ok": true,
+          "passed_all": true,
+          "has_unsupported_instruction": false,
+          "unsupported_sentences": [],
+          "response_preview": "Modern Apple devices automatically recalibrate maximum capacity and peak performance reporting during regular daily charge cycles. Please update your device software to the latest release and review Settings > Battery to inspect Battery Health and app usage. If issues persist, contact Apple Support "
+        }
+      ]
+    }
+  }
+}

@@ -1,38 +1,225 @@
 {
-  "entries" : 
-  [
+  "entries": [
     {
       "id": "APPLE-BAT-001",
       "product": "iPhone",
+      "device_applicability": [
+        "iPhone",
+        "iPad",
+        "Mac"
+      ],
       "intent": "battery_charging",
+      "sub_intent": "battery_drain",
       "topic": "Check battery usage",
+      "title": "If the battery in your iPhone drains too quickly",
       "keywords": [
         "battery draining",
         "battery drain",
+        "draining fast",
+        "draining quickly",
+        "losing charge fast",
+        "loses battery overnight",
+        "overnight drain",
+        "standby drain",
         "battery usage",
         "apps consuming battery",
-        "background activity"
+        "background activity",
+        "percentage drops fast"
+      ],
+      "supported_symptoms": [
+        "battery drains rapidly during light use",
+        "battery percentage drops overnight on standby",
+        "background apps consume high battery power",
+        "weak cellular signal increases battery drain"
       ],
       "guidance": [
         "Open Settings and tap Battery.",
         "Review the battery usage information and identify apps or system activities consuming battery.",
         "Check whether an app has unusually high background activity.",
-        "Consider whether low cellular signal or notifications contribute to battery usage."
+        "Consider whether low cellular signal or notifications contribute to battery usage.",
+        "Update your software to ensure the latest power management improvements are installed."
+      ],
+      "safety_warnings": [
+        "Escalate immediately if rapid battery drain is accompanied by swelling, smoke, a burning smell, or screen lifting."
+      ],
+      "escalation_conditions": [
+        "Battery drain occurs alongside physical swelling, smoke, or electrical issues",
+        "Battery replacement evaluation or service pricing is needed"
       ],
       "source": "https://support.apple.com/en-in/120745",
-      "verification_status": "verified"
+      "source_title": "If the battery in your iPhone drains too quickly",
+      "source_references": [
+        "https://support.apple.com/en-in/120745",
+        "https://www.apple.com/in/batteries/maximizing-performance/"
+      ],
+      "verification_status": "verified",
+      "approved_actions": [
+        {
+          "action_id": "APPLE-BAT-001-ACT-01",
+          "action_text": "Open Settings and tap Battery.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "Mac"
+          ],
+          "applicable_sub_intents": [
+            "battery_drain"
+          ],
+          "applicable_symptoms": [
+            "battery drains rapidly during light use",
+            "battery percentage drops overnight on standby",
+            "background apps consume high battery power",
+            "weak cellular signal increases battery drain"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Escalate immediately if rapid battery drain is accompanied by swelling, smoke, a burning smell, or screen lifting."
+          ],
+          "escalation_conditions": [
+            "Battery drain occurs alongside physical swelling, smoke, or electrical issues",
+            "Battery replacement evaluation or service pricing is needed"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-001-ACT-02",
+          "action_text": "Review the battery usage information and identify apps or system activities consuming battery.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "Mac"
+          ],
+          "applicable_sub_intents": [
+            "battery_drain"
+          ],
+          "applicable_symptoms": [
+            "battery drains rapidly during light use",
+            "battery percentage drops overnight on standby",
+            "background apps consume high battery power",
+            "weak cellular signal increases battery drain"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Escalate immediately if rapid battery drain is accompanied by swelling, smoke, a burning smell, or screen lifting."
+          ],
+          "escalation_conditions": [
+            "Battery drain occurs alongside physical swelling, smoke, or electrical issues",
+            "Battery replacement evaluation or service pricing is needed"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-001-ACT-03",
+          "action_text": "Check whether an app has unusually high background activity.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "Mac"
+          ],
+          "applicable_sub_intents": [
+            "battery_drain"
+          ],
+          "applicable_symptoms": [
+            "battery drains rapidly during light use",
+            "battery percentage drops overnight on standby",
+            "background apps consume high battery power",
+            "weak cellular signal increases battery drain"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Escalate immediately if rapid battery drain is accompanied by swelling, smoke, a burning smell, or screen lifting."
+          ],
+          "escalation_conditions": [
+            "Battery drain occurs alongside physical swelling, smoke, or electrical issues",
+            "Battery replacement evaluation or service pricing is needed"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-001-ACT-04",
+          "action_text": "Consider whether low cellular signal or notifications contribute to battery usage.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "Mac"
+          ],
+          "applicable_sub_intents": [
+            "battery_drain"
+          ],
+          "applicable_symptoms": [
+            "battery drains rapidly during light use",
+            "battery percentage drops overnight on standby",
+            "background apps consume high battery power",
+            "weak cellular signal increases battery drain"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Escalate immediately if rapid battery drain is accompanied by swelling, smoke, a burning smell, or screen lifting."
+          ],
+          "escalation_conditions": [
+            "Battery drain occurs alongside physical swelling, smoke, or electrical issues",
+            "Battery replacement evaluation or service pricing is needed"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-001-ACT-05",
+          "action_text": "Update your software to ensure the latest power management improvements are installed.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "Mac"
+          ],
+          "applicable_sub_intents": [
+            "battery_drain"
+          ],
+          "applicable_symptoms": [
+            "battery drains rapidly during light use",
+            "battery percentage drops overnight on standby",
+            "background apps consume high battery power",
+            "weak cellular signal increases battery drain"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Escalate immediately if rapid battery drain is accompanied by swelling, smoke, a burning smell, or screen lifting."
+          ],
+          "escalation_conditions": [
+            "Battery drain occurs alongside physical swelling, smoke, or electrical issues",
+            "Battery replacement evaluation or service pricing is needed"
+          ],
+          "safe_for_auto_recommendation": true
+        }
+      ]
     },
     {
       "id": "APPLE-BAT-002",
       "product": "iPhone",
+      "device_applicability": [
+        "iPhone"
+      ],
       "intent": "battery_charging",
+      "sub_intent": "battery_health",
       "topic": "Understand battery health",
+      "title": "Check your iPhone battery health and usage",
       "keywords": [
         "battery health",
         "maximum capacity",
         "battery condition",
         "battery aging",
-        "battery service"
+        "battery service",
+        "important battery message",
+        "cycle count",
+        "peak performance"
+      ],
+      "supported_symptoms": [
+        "check battery maximum capacity percentage",
+        "understand important battery message in Settings",
+        "check battery cycle count and peak performance capability"
       ],
       "guidance": [
         "Open Settings and tap Battery.",
@@ -41,28 +228,1685 @@
         "Review maximum capacity and any service recommendations displayed.",
         "If a service recommendation appears, consider contacting Apple Support."
       ],
+      "safety_warnings": [
+        "Lithium-ion batteries are consumable components that chemically age over time; service should only be performed by trained technicians using genuine parts."
+      ],
+      "escalation_conditions": [
+        "Customer requests a battery replacement, repair booking, or service pricing",
+        "Device displays an Important Battery Message requiring hardware service"
+      ],
       "source": "https://support.apple.com/en-ie/guide/iphone/iphd453d043a/27/ios/27",
-      "verification_status": "verified"
+      "source_title": "Check your iPhone battery health and usage",
+      "source_references": [
+        "https://support.apple.com/en-ie/guide/iphone/iphd453d043a/27/ios/27"
+      ],
+      "verification_status": "verified",
+      "approved_actions": [
+        {
+          "action_id": "APPLE-BAT-002-ACT-01",
+          "action_text": "Open Settings and tap Battery.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone"
+          ],
+          "applicable_sub_intents": [
+            "battery_health"
+          ],
+          "applicable_symptoms": [
+            "check battery maximum capacity percentage",
+            "understand important battery message in Settings",
+            "check battery cycle count and peak performance capability"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Lithium-ion batteries are consumable components that chemically age over time; service should only be performed by trained technicians using genuine parts."
+          ],
+          "escalation_conditions": [
+            "Customer requests a battery replacement, repair booking, or service pricing",
+            "Device displays an Important Battery Message requiring hardware service"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-002-ACT-02",
+          "action_text": "On iPhone 14 and earlier, select Battery Health & Charging.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone"
+          ],
+          "applicable_sub_intents": [
+            "battery_health"
+          ],
+          "applicable_symptoms": [
+            "check battery maximum capacity percentage",
+            "understand important battery message in Settings",
+            "check battery cycle count and peak performance capability"
+          ],
+          "prerequisites": [
+            "iPhone 14 and earlier"
+          ],
+          "safety_warnings": [
+            "Lithium-ion batteries are consumable components that chemically age over time; service should only be performed by trained technicians using genuine parts."
+          ],
+          "escalation_conditions": [
+            "Customer requests a battery replacement, repair booking, or service pricing",
+            "Device displays an Important Battery Message requiring hardware service"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-002-ACT-03",
+          "action_text": "On iPhone 15 and later, select Battery Health.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone"
+          ],
+          "applicable_sub_intents": [
+            "battery_health"
+          ],
+          "applicable_symptoms": [
+            "check battery maximum capacity percentage",
+            "understand important battery message in Settings",
+            "check battery cycle count and peak performance capability"
+          ],
+          "prerequisites": [
+            "iPhone 15 and later"
+          ],
+          "safety_warnings": [
+            "Lithium-ion batteries are consumable components that chemically age over time; service should only be performed by trained technicians using genuine parts."
+          ],
+          "escalation_conditions": [
+            "Customer requests a battery replacement, repair booking, or service pricing",
+            "Device displays an Important Battery Message requiring hardware service"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-002-ACT-04",
+          "action_text": "Review maximum capacity and any service recommendations displayed.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone"
+          ],
+          "applicable_sub_intents": [
+            "battery_health"
+          ],
+          "applicable_symptoms": [
+            "check battery maximum capacity percentage",
+            "understand important battery message in Settings",
+            "check battery cycle count and peak performance capability"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Lithium-ion batteries are consumable components that chemically age over time; service should only be performed by trained technicians using genuine parts."
+          ],
+          "escalation_conditions": [
+            "Customer requests a battery replacement, repair booking, or service pricing",
+            "Device displays an Important Battery Message requiring hardware service"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-002-ACT-05",
+          "action_text": "If a service recommendation appears, consider contacting Apple Support.",
+          "statement_type": "escalation_instruction",
+          "applicable_devices": [
+            "iPhone"
+          ],
+          "applicable_sub_intents": [
+            "battery_health"
+          ],
+          "applicable_symptoms": [
+            "check battery maximum capacity percentage",
+            "understand important battery message in Settings",
+            "check battery cycle count and peak performance capability"
+          ],
+          "prerequisites": [
+            "A service recommendation appears in Battery Health"
+          ],
+          "safety_warnings": [
+            "Lithium-ion batteries are consumable components that chemically age over time; service should only be performed by trained technicians using genuine parts."
+          ],
+          "escalation_conditions": [
+            "Customer requests a battery replacement, repair booking, or service pricing",
+            "Device displays an Important Battery Message requiring hardware service"
+          ],
+          "safe_for_auto_recommendation": true
+        }
+      ]
     },
     {
       "id": "APPLE-BAT-003",
       "product": "iPhone",
+      "device_applicability": [
+        "iPhone",
+        "iPad"
+      ],
       "intent": "battery_charging",
+      "sub_intent": "low_power_mode",
       "topic": "Understand Low Power Mode",
+      "title": "Use Low Power Mode to save battery life on your iPhone or iPad",
       "keywords": [
         "low power mode",
         "battery saving",
+        "battery saver",
         "reduce battery consumption",
-        "battery mode"
+        "yellow battery icon",
+        "turn on low power"
+      ],
+      "supported_symptoms": [
+        "how to enable or disable Low Power Mode",
+        "battery icon turns yellow",
+        "what features are reduced in Low Power Mode",
+        "when Low Power Mode turns off automatically after charging"
       ],
       "guidance": [
         "Low Power Mode reduces power consumption by limiting certain background activities and features.",
         "On iPhone 14 and earlier, open Settings, tap Battery, and select Low Power Mode.",
         "On iPhone 15 and later, open Settings, tap Battery, select Power Mode, and select Low Power Mode.",
+        "Low Power Mode turns off automatically once the device charges to 80 percent or higher and can also be toggled from Control Center.",
         "Low Power Mode can help extend battery life."
       ],
+      "safety_warnings": [],
+      "escalation_conditions": [
+        "Hardware failure prevents device from charging or staying powered on"
+      ],
       "source": "https://support.apple.com/en-in/101604",
-      "verification_status": "verified"
-     }
+      "source_title": "Use Low Power Mode to save battery life on your iPhone or iPad",
+      "source_references": [
+        "https://support.apple.com/en-in/101604"
+      ],
+      "verification_status": "verified",
+      "approved_actions": [
+        {
+          "action_id": "APPLE-BAT-003-ACT-01",
+          "action_text": "Low Power Mode reduces power consumption by limiting certain background activities and features.",
+          "statement_type": "general_explanation",
+          "applicable_devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "applicable_sub_intents": [
+            "low_power_mode"
+          ],
+          "applicable_symptoms": [
+            "how to enable or disable Low Power Mode",
+            "battery icon turns yellow",
+            "what features are reduced in Low Power Mode",
+            "when Low Power Mode turns off automatically after charging"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [],
+          "escalation_conditions": [
+            "Hardware failure prevents device from charging or staying powered on"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-003-ACT-02",
+          "action_text": "On iPhone 14 and earlier, open Settings, tap Battery, and select Low Power Mode.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "applicable_sub_intents": [
+            "low_power_mode"
+          ],
+          "applicable_symptoms": [
+            "how to enable or disable Low Power Mode",
+            "battery icon turns yellow",
+            "what features are reduced in Low Power Mode",
+            "when Low Power Mode turns off automatically after charging"
+          ],
+          "prerequisites": [
+            "iPhone 14 and earlier"
+          ],
+          "safety_warnings": [],
+          "escalation_conditions": [
+            "Hardware failure prevents device from charging or staying powered on"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-003-ACT-03",
+          "action_text": "On iPhone 15 and later, open Settings, tap Battery, select Power Mode, and select Low Power Mode.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "applicable_sub_intents": [
+            "low_power_mode"
+          ],
+          "applicable_symptoms": [
+            "how to enable or disable Low Power Mode",
+            "battery icon turns yellow",
+            "what features are reduced in Low Power Mode",
+            "when Low Power Mode turns off automatically after charging"
+          ],
+          "prerequisites": [
+            "iPhone 15 and later"
+          ],
+          "safety_warnings": [],
+          "escalation_conditions": [
+            "Hardware failure prevents device from charging or staying powered on"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-003-ACT-04",
+          "action_text": "Low Power Mode turns off automatically once the device charges to 80 percent or higher and can also be toggled from Control Center.",
+          "statement_type": "general_explanation",
+          "applicable_devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "applicable_sub_intents": [
+            "low_power_mode"
+          ],
+          "applicable_symptoms": [
+            "how to enable or disable Low Power Mode",
+            "battery icon turns yellow",
+            "what features are reduced in Low Power Mode",
+            "when Low Power Mode turns off automatically after charging"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [],
+          "escalation_conditions": [
+            "Hardware failure prevents device from charging or staying powered on"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-003-ACT-05",
+          "action_text": "Low Power Mode can help extend battery life.",
+          "statement_type": "general_explanation",
+          "applicable_devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "applicable_sub_intents": [
+            "low_power_mode"
+          ],
+          "applicable_symptoms": [
+            "how to enable or disable Low Power Mode",
+            "battery icon turns yellow",
+            "what features are reduced in Low Power Mode",
+            "when Low Power Mode turns off automatically after charging"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [],
+          "escalation_conditions": [
+            "Hardware failure prevents device from charging or staying powered on"
+          ],
+          "safe_for_auto_recommendation": true
+        }
+      ]
+    },
+    {
+      "id": "APPLE-BAT-004",
+      "product": "iPhone",
+      "device_applicability": [
+        "iPhone",
+        "iPad",
+        "iPod touch"
+      ],
+      "intent": "battery_charging",
+      "sub_intent": "charging_issue",
+      "topic": "Troubleshoot iPhone or iPad not charging",
+      "title": "If your iPhone or iPad won't charge",
+      "keywords": [
+        "not charging",
+        "won't charge",
+        "charging issue",
+        "slow charging",
+        "charges slowly",
+        "charging port",
+        "charging cable",
+        "lightning cable",
+        "usb-c",
+        "magsafe",
+        "wireless charger",
+        "accessory not supported"
+      ],
+      "supported_symptoms": [
+        "device does not charge when plugged in",
+        "device charges very slowly",
+        "intermittent connection when wiggling cable",
+        "wireless or MagSafe charger disconnects",
+        "Accessory Not Supported alert when charging"
+      ],
+      "guidance": [
+        "Plug the device into a working wall power outlet using an undamaged Apple-certified cable and USB power adapter, or test with an alternate cable and adapter.",
+        "Inspect the charging cable and adapter for breakage or bent prongs, and stop using any damaged accessories.",
+        "Carefully remove any lint or debris from the charging port and ensure the cable fits firmly.",
+        "Leave the device connected to power for at least 30 minutes, then perform a force restart if it still does not charge and leave connected for another 30 minutes.",
+        "If the device still will not charge after trying another outlet, cable, and force restart, contact Apple Support or visit an Apple Authorized Service Provider for hardware evaluation."
+      ],
+      "safety_warnings": [
+        "Do not use damaged cables, adapters, or charging accessories, and stop charging immediately if you notice smoke, sparks, a burning smell, or battery swelling."
+      ],
+      "escalation_conditions": [
+        "Physical charging port damage, electrical shock, sparks, smoke, or burning smell",
+        "Device still fails to charge after testing power source, cable, port inspection, and force restart"
+      ],
+      "source": "https://support.apple.com/en-us/108805",
+      "source_title": "If your iPhone or iPod touch won't charge",
+      "source_references": [
+        "https://support.apple.com/en-us/108805",
+        "https://support.apple.com/en-in/102612"
+      ],
+      "verification_status": "verified",
+      "approved_actions": [
+        {
+          "action_id": "APPLE-BAT-004-ACT-01",
+          "action_text": "Plug the device into a working wall power outlet using an undamaged Apple-certified cable and USB power adapter, or test with an alternate cable and adapter.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "iPod touch"
+          ],
+          "applicable_sub_intents": [
+            "charging_issue"
+          ],
+          "applicable_symptoms": [
+            "device does not charge when plugged in",
+            "device charges very slowly",
+            "intermittent connection when wiggling cable",
+            "wireless or MagSafe charger disconnects",
+            "Accessory Not Supported alert when charging"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Do not use damaged cables, adapters, or charging accessories, and stop charging immediately if you notice smoke, sparks, a burning smell, or battery swelling."
+          ],
+          "escalation_conditions": [
+            "Physical charging port damage, electrical shock, sparks, smoke, or burning smell",
+            "Device still fails to charge after testing power source, cable, port inspection, and force restart"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-004-ACT-02",
+          "action_text": "Inspect the charging cable and adapter for breakage or bent prongs, and stop using any damaged accessories.",
+          "statement_type": "safety_warning",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "iPod touch"
+          ],
+          "applicable_sub_intents": [
+            "charging_issue"
+          ],
+          "applicable_symptoms": [
+            "device does not charge when plugged in",
+            "device charges very slowly",
+            "intermittent connection when wiggling cable",
+            "wireless or MagSafe charger disconnects",
+            "Accessory Not Supported alert when charging"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Do not use damaged cables, adapters, or charging accessories, and stop charging immediately if you notice smoke, sparks, a burning smell, or battery swelling."
+          ],
+          "escalation_conditions": [
+            "Physical charging port damage, electrical shock, sparks, smoke, or burning smell",
+            "Device still fails to charge after testing power source, cable, port inspection, and force restart"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-004-ACT-03",
+          "action_text": "Carefully remove any lint or debris from the charging port and ensure the cable fits firmly.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "iPod touch"
+          ],
+          "applicable_sub_intents": [
+            "charging_issue"
+          ],
+          "applicable_symptoms": [
+            "device does not charge when plugged in",
+            "device charges very slowly",
+            "intermittent connection when wiggling cable",
+            "wireless or MagSafe charger disconnects",
+            "Accessory Not Supported alert when charging"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Do not use damaged cables, adapters, or charging accessories, and stop charging immediately if you notice smoke, sparks, a burning smell, or battery swelling."
+          ],
+          "escalation_conditions": [
+            "Physical charging port damage, electrical shock, sparks, smoke, or burning smell",
+            "Device still fails to charge after testing power source, cable, port inspection, and force restart"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-004-ACT-04",
+          "action_text": "Leave the device connected to power for at least 30 minutes, then perform a force restart if it still does not charge and leave connected for another 30 minutes.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "iPod touch"
+          ],
+          "applicable_sub_intents": [
+            "charging_issue"
+          ],
+          "applicable_symptoms": [
+            "device does not charge when plugged in",
+            "device charges very slowly",
+            "intermittent connection when wiggling cable",
+            "wireless or MagSafe charger disconnects",
+            "Accessory Not Supported alert when charging"
+          ],
+          "prerequisites": [
+            "Device still does not charge after testing working wall outlet, undamaged Apple-certified cable/adapter, and clean port"
+          ],
+          "safety_warnings": [
+            "Do not use damaged cables, adapters, or charging accessories, and stop charging immediately if you notice smoke, sparks, a burning smell, or battery swelling."
+          ],
+          "escalation_conditions": [
+            "Physical charging port damage, electrical shock, sparks, smoke, or burning smell",
+            "Device still fails to charge after testing power source, cable, port inspection, and force restart"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-004-ACT-05",
+          "action_text": "If the device still will not charge after trying another outlet, cable, and force restart, contact Apple Support or visit an Apple Authorized Service Provider for hardware evaluation.",
+          "statement_type": "escalation_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "iPod touch"
+          ],
+          "applicable_sub_intents": [
+            "charging_issue"
+          ],
+          "applicable_symptoms": [
+            "device does not charge when plugged in",
+            "device charges very slowly",
+            "intermittent connection when wiggling cable",
+            "wireless or MagSafe charger disconnects",
+            "Accessory Not Supported alert when charging"
+          ],
+          "prerequisites": [
+            "Device still will not charge after trying another outlet, cable, and force restart"
+          ],
+          "safety_warnings": [
+            "Do not use damaged cables, adapters, or charging accessories, and stop charging immediately if you notice smoke, sparks, a burning smell, or battery swelling."
+          ],
+          "escalation_conditions": [
+            "Physical charging port damage, electrical shock, sparks, smoke, or burning smell",
+            "Device still fails to charge after testing power source, cable, port inspection, and force restart"
+          ],
+          "safe_for_auto_recommendation": true
+        }
+      ]
+    },
+    {
+      "id": "APPLE-BAT-005",
+      "product": "iPhone",
+      "device_applicability": [
+        "iPhone"
+      ],
+      "intent": "battery_charging",
+      "sub_intent": "charging_issue",
+      "topic": "Understand charging pause at 80 percent",
+      "title": "About Optimized Battery Charging and Charge Limits",
+      "keywords": [
+        "80 percent",
+        "80%",
+        "stops charging",
+        "pauses charging",
+        "optimized battery charging",
+        "charge limit",
+        "won't charge past 80"
+      ],
+      "supported_symptoms": [
+        "charging pauses or stops at 80 percent",
+        "iPhone delays charging past 80 percent overnight",
+        "charge limit keeps battery below 100 percent"
+      ],
+      "guidance": [
+        "Optimized Battery Charging delays charging past 80 percent based on your daily charging routine to reduce battery wear.",
+        "If you need a full charge sooner while Optimized Battery Charging is active, touch and hold the Lock Screen notification and tap Charge Now.",
+        "Open Settings and tap Battery, then check Charging or Battery Health & Charging to review Optimized Battery Charging or any enabled Charge Limit.",
+        "Software may also temporarily limit charging above 80 percent if the device gets too warm until the temperature returns to normal."
+      ],
+      "safety_warnings": [],
+      "escalation_conditions": [
+        "Device overheats severely, smells burnt, or fails to charge below 80 percent across multiple power sources"
+      ],
+      "source": "https://support.apple.com/en-us/108055",
+      "source_title": "About Optimized Battery Charging on your iPhone",
+      "source_references": [
+        "https://support.apple.com/en-us/108055",
+        "https://support.apple.com/en-in/118431"
+      ],
+      "verification_status": "verified",
+      "approved_actions": [
+        {
+          "action_id": "APPLE-BAT-005-ACT-01",
+          "action_text": "Optimized Battery Charging delays charging past 80 percent based on your daily charging routine to reduce battery wear.",
+          "statement_type": "general_explanation",
+          "applicable_devices": [
+            "iPhone"
+          ],
+          "applicable_sub_intents": [
+            "charging_issue"
+          ],
+          "applicable_symptoms": [
+            "charging pauses or stops at 80 percent",
+            "iPhone delays charging past 80 percent overnight",
+            "charge limit keeps battery below 100 percent"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [],
+          "escalation_conditions": [
+            "Device overheats severely, smells burnt, or fails to charge below 80 percent across multiple power sources"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-005-ACT-02",
+          "action_text": "If you need a full charge sooner while Optimized Battery Charging is active, touch and hold the Lock Screen notification and tap Charge Now.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone"
+          ],
+          "applicable_sub_intents": [
+            "charging_issue"
+          ],
+          "applicable_symptoms": [
+            "charging pauses or stops at 80 percent",
+            "iPhone delays charging past 80 percent overnight",
+            "charge limit keeps battery below 100 percent"
+          ],
+          "prerequisites": [
+            "Optimized Battery Charging is active and a full charge is needed sooner"
+          ],
+          "safety_warnings": [],
+          "escalation_conditions": [
+            "Device overheats severely, smells burnt, or fails to charge below 80 percent across multiple power sources"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-005-ACT-03",
+          "action_text": "Open Settings and tap Battery, then check Charging or Battery Health & Charging to review Optimized Battery Charging or any enabled Charge Limit.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone"
+          ],
+          "applicable_sub_intents": [
+            "charging_issue"
+          ],
+          "applicable_symptoms": [
+            "charging pauses or stops at 80 percent",
+            "iPhone delays charging past 80 percent overnight",
+            "charge limit keeps battery below 100 percent"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [],
+          "escalation_conditions": [
+            "Device overheats severely, smells burnt, or fails to charge below 80 percent across multiple power sources"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-005-ACT-04",
+          "action_text": "Software may also temporarily limit charging above 80 percent if the device gets too warm until the temperature returns to normal.",
+          "statement_type": "general_explanation",
+          "applicable_devices": [
+            "iPhone"
+          ],
+          "applicable_sub_intents": [
+            "charging_issue"
+          ],
+          "applicable_symptoms": [
+            "charging pauses or stops at 80 percent",
+            "iPhone delays charging past 80 percent overnight",
+            "charge limit keeps battery below 100 percent"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [],
+          "escalation_conditions": [
+            "Device overheats severely, smells burnt, or fails to charge below 80 percent across multiple power sources"
+          ],
+          "safe_for_auto_recommendation": true
+        }
+      ]
+    },
+    {
+      "id": "APPLE-BAT-006",
+      "product": "iPhone",
+      "device_applicability": [
+        "iPhone"
+      ],
+      "intent": "battery_charging",
+      "sub_intent": "charging_issue",
+      "topic": "Handle liquid detected alert in charging port",
+      "title": "If you see a liquid-detection alert on your iPhone",
+      "keywords": [
+        "liquid detected",
+        "moisture",
+        "water in port",
+        "charging not available",
+        "wet charging port",
+        "lightning connector liquid"
+      ],
+      "supported_symptoms": [
+        "Liquid Detected in Lightning Connector or USB-C alert",
+        "Charging Not Available due to moisture in connector"
+      ],
+      "guidance": [
+        "Disconnect the charging cable from the iPhone and unplug the adapter from power immediately.",
+        "Hold the iPhone with the charging connector facing down and gently tap it against your hand to remove excess liquid.",
+        "Leave the iPhone in a dry area with airflow and allow up to 24 hours for the connector to dry completely before charging again.",
+        "Do not dry the device with external heat sources such as a hairdryer, compressed air, cotton swabs, paper towels, or a bag of rice."
+      ],
+      "safety_warnings": [
+        "Avoid charging through a wet Lightning or USB-C port because liquid can corrode connector pins or cause hardware damage."
+      ],
+      "escalation_conditions": [
+        "Liquid-detection alert persists after drying or device exhibits sparking, smoke, or corrosion"
+      ],
+      "source": "https://support.apple.com/en-in/102643",
+      "source_title": "If you see a liquid-detection alert on your iPhone",
+      "source_references": [
+        "https://support.apple.com/en-in/102643"
+      ],
+      "verification_status": "verified",
+      "approved_actions": [
+        {
+          "action_id": "APPLE-BAT-006-ACT-01",
+          "action_text": "Disconnect the charging cable from the iPhone and unplug the adapter from power immediately.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone"
+          ],
+          "applicable_sub_intents": [
+            "charging_issue"
+          ],
+          "applicable_symptoms": [
+            "Liquid Detected in Lightning Connector or USB-C alert",
+            "Charging Not Available due to moisture in connector"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Avoid charging through a wet Lightning or USB-C port because liquid can corrode connector pins or cause hardware damage."
+          ],
+          "escalation_conditions": [
+            "Liquid-detection alert persists after drying or device exhibits sparking, smoke, or corrosion"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-006-ACT-02",
+          "action_text": "Hold the iPhone with the charging connector facing down and gently tap it against your hand to remove excess liquid.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone"
+          ],
+          "applicable_sub_intents": [
+            "charging_issue"
+          ],
+          "applicable_symptoms": [
+            "Liquid Detected in Lightning Connector or USB-C alert",
+            "Charging Not Available due to moisture in connector"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Avoid charging through a wet Lightning or USB-C port because liquid can corrode connector pins or cause hardware damage."
+          ],
+          "escalation_conditions": [
+            "Liquid-detection alert persists after drying or device exhibits sparking, smoke, or corrosion"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-006-ACT-03",
+          "action_text": "Leave the iPhone in a dry area with airflow and allow up to 24 hours for the connector to dry completely before charging again.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone"
+          ],
+          "applicable_sub_intents": [
+            "charging_issue"
+          ],
+          "applicable_symptoms": [
+            "Liquid Detected in Lightning Connector or USB-C alert",
+            "Charging Not Available due to moisture in connector"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Avoid charging through a wet Lightning or USB-C port because liquid can corrode connector pins or cause hardware damage."
+          ],
+          "escalation_conditions": [
+            "Liquid-detection alert persists after drying or device exhibits sparking, smoke, or corrosion"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-006-ACT-04",
+          "action_text": "Do not dry the device with external heat sources such as a hairdryer, compressed air, cotton swabs, paper towels, or a bag of rice.",
+          "statement_type": "safety_warning",
+          "applicable_devices": [
+            "iPhone"
+          ],
+          "applicable_sub_intents": [
+            "charging_issue"
+          ],
+          "applicable_symptoms": [
+            "Liquid Detected in Lightning Connector or USB-C alert",
+            "Charging Not Available due to moisture in connector"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Avoid charging through a wet Lightning or USB-C port because liquid can corrode connector pins or cause hardware damage."
+          ],
+          "escalation_conditions": [
+            "Liquid-detection alert persists after drying or device exhibits sparking, smoke, or corrosion"
+          ],
+          "safe_for_auto_recommendation": true
+        }
+      ]
+    },
+    {
+      "id": "APPLE-BAT-007",
+      "product": "Mac",
+      "device_applicability": [
+        "MacBook Air",
+        "MacBook Pro",
+        "Mac"
+      ],
+      "intent": "battery_charging",
+      "sub_intent": "charging_issue",
+      "topic": "Troubleshoot MacBook battery not charging",
+      "title": "If your Mac battery won't charge",
+      "keywords": [
+        "macbook not charging",
+        "mac battery",
+        "stays at 1 percent",
+        "not charging mac",
+        "magsafe macbook",
+        "power adapter wattage",
+        "battery on hold mac"
+      ],
+      "supported_symptoms": [
+        "MacBook stays plugged in at 1 percent and will not charge",
+        "Mac battery status shows Not Charging",
+        "Mac pauses charging before reaching 100 percent"
+      ],
+      "guidance": [
+        "Check that the power adapter, cable, and wall outlet are undamaged and securely connected, and verify the adapter wattage matches your Mac.",
+        "Open System Settings and select Battery to check whether Optimized Battery Charging or Battery Health Management is pausing charging temporarily.",
+        "Heavy workloads can consume more power than a low-wattage adapter supplies; close intensive apps and move the Mac to a cool, well-ventilated surface.",
+        "Restart your Mac, or reset the System Management Controller on Intel-based Mac notebooks, and contact Apple Support if it still does not charge."
+      ],
+      "safety_warnings": [
+        "Stop using the Mac or power adapter immediately if you smell burning, see smoke or sparks, or notice battery swelling under the trackpad or case."
+      ],
+      "escalation_conditions": [
+        "Trackpad or chassis bulges, adapter sparks, or battery remains unable to charge after restart"
+      ],
+      "source": "https://support.apple.com/en-in/guide/mac-help/mh29198/mac",
+      "source_title": "If your Mac battery won't charge",
+      "source_references": [
+        "https://support.apple.com/en-in/guide/mac-help/mh29198/mac"
+      ],
+      "verification_status": "verified",
+      "approved_actions": [
+        {
+          "action_id": "APPLE-BAT-007-ACT-01",
+          "action_text": "Check that the power adapter, cable, and wall outlet are undamaged and securely connected, and verify the adapter wattage matches your Mac.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "MacBook Air",
+            "MacBook Pro",
+            "Mac"
+          ],
+          "applicable_sub_intents": [
+            "charging_issue"
+          ],
+          "applicable_symptoms": [
+            "MacBook stays plugged in at 1 percent and will not charge",
+            "Mac battery status shows Not Charging",
+            "Mac pauses charging before reaching 100 percent"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Stop using the Mac or power adapter immediately if you smell burning, see smoke or sparks, or notice battery swelling under the trackpad or case."
+          ],
+          "escalation_conditions": [
+            "Trackpad or chassis bulges, adapter sparks, or battery remains unable to charge after restart"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-007-ACT-02",
+          "action_text": "Open System Settings and select Battery to check whether Optimized Battery Charging or Battery Health Management is pausing charging temporarily.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "MacBook Air",
+            "MacBook Pro",
+            "Mac"
+          ],
+          "applicable_sub_intents": [
+            "charging_issue"
+          ],
+          "applicable_symptoms": [
+            "MacBook stays plugged in at 1 percent and will not charge",
+            "Mac battery status shows Not Charging",
+            "Mac pauses charging before reaching 100 percent"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Stop using the Mac or power adapter immediately if you smell burning, see smoke or sparks, or notice battery swelling under the trackpad or case."
+          ],
+          "escalation_conditions": [
+            "Trackpad or chassis bulges, adapter sparks, or battery remains unable to charge after restart"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-007-ACT-03",
+          "action_text": "Heavy workloads can consume more power than a low-wattage adapter supplies; close intensive apps and move the Mac to a cool, well-ventilated surface.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "MacBook Air",
+            "MacBook Pro",
+            "Mac"
+          ],
+          "applicable_sub_intents": [
+            "charging_issue"
+          ],
+          "applicable_symptoms": [
+            "MacBook stays plugged in at 1 percent and will not charge",
+            "Mac battery status shows Not Charging",
+            "Mac pauses charging before reaching 100 percent"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Stop using the Mac or power adapter immediately if you smell burning, see smoke or sparks, or notice battery swelling under the trackpad or case."
+          ],
+          "escalation_conditions": [
+            "Trackpad or chassis bulges, adapter sparks, or battery remains unable to charge after restart"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-007-ACT-04",
+          "action_text": "Restart your Mac, or reset the System Management Controller on Intel-based Mac notebooks, and contact Apple Support if it still does not charge.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "MacBook Air",
+            "MacBook Pro",
+            "Mac"
+          ],
+          "applicable_sub_intents": [
+            "charging_issue"
+          ],
+          "applicable_symptoms": [
+            "MacBook stays plugged in at 1 percent and will not charge",
+            "Mac battery status shows Not Charging",
+            "Mac pauses charging before reaching 100 percent"
+          ],
+          "prerequisites": [
+            "Intel-based Mac notebooks for System Management Controller reset"
+          ],
+          "safety_warnings": [
+            "Stop using the Mac or power adapter immediately if you smell burning, see smoke or sparks, or notice battery swelling under the trackpad or case."
+          ],
+          "escalation_conditions": [
+            "Trackpad or chassis bulges, adapter sparks, or battery remains unable to charge after restart"
+          ],
+          "safe_for_auto_recommendation": true
+        }
+      ]
+    },
+    {
+      "id": "APPLE-BAT-008",
+      "product": "iPhone",
+      "device_applicability": [
+        "iPhone",
+        "iPad"
+      ],
+      "intent": "battery_charging",
+      "sub_intent": "unexpected_shutdown",
+      "topic": "Troubleshoot unexpected shutdowns and power management",
+      "title": "iPhone Battery and Performance",
+      "keywords": [
+        "unexpected shutdown",
+        "shuts down randomly",
+        "shuts off",
+        "turns off",
+        "powered off",
+        "dies at 30",
+        "dies at 20",
+        "crashed to black screen",
+        "restarted unexpectedly",
+        "cold weather shutdown",
+        "peak performance"
+      ],
+      "supported_symptoms": [
+        "device shuts down unexpectedly with remaining battery charge",
+        "device turns off abruptly when opening camera or heavy apps",
+        "device shuts off outdoors in cold weather",
+        "Battery Health displays unexpected shutdown performance management message"
+      ],
+      "guidance": [
+        "Open Settings, tap Battery, and check Battery Health (or Battery Health & Charging) to inspect Maximum Capacity and Peak Performance Capability.",
+        "If the shutdown happened in very cold weather, bring the device back into normal operating temperatures between 0 and 35 degrees Celsius.",
+        "Update your device software to the latest release for battery management improvements.",
+        "As a battery chemically ages it may become unable to deliver peak power demands, triggering performance management to prevent shutdowns; if unexpected shutdowns continue, contact Apple Support for battery service evaluation."
+      ],
+      "safety_warnings": [
+        "Do not continue forcing restarts or using a device that shuts down alongside extreme heat, swelling, or electrical anomalies."
+      ],
+      "escalation_conditions": [
+        "Repeated unexpected shutdowns caused by degraded battery chemical aging",
+        "Battery Health reports degraded service status or customer asks about replacement"
+      ],
+      "source": "https://support.apple.com/en-in/101575",
+      "source_title": "iPhone Battery and Performance",
+      "source_references": [
+        "https://support.apple.com/en-in/101575",
+        "https://support.apple.com/en-in/118431"
+      ],
+      "verification_status": "verified",
+      "approved_actions": [
+        {
+          "action_id": "APPLE-BAT-008-ACT-01",
+          "action_text": "Open Settings, tap Battery, and check Battery Health (or Battery Health & Charging) to inspect Maximum Capacity and Peak Performance Capability.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "applicable_sub_intents": [
+            "unexpected_shutdown"
+          ],
+          "applicable_symptoms": [
+            "device shuts down unexpectedly with remaining battery charge",
+            "device turns off abruptly when opening camera or heavy apps",
+            "device shuts off outdoors in cold weather",
+            "Battery Health displays unexpected shutdown performance management message"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Do not continue forcing restarts or using a device that shuts down alongside extreme heat, swelling, or electrical anomalies."
+          ],
+          "escalation_conditions": [
+            "Repeated unexpected shutdowns caused by degraded battery chemical aging",
+            "Battery Health reports degraded service status or customer asks about replacement"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-008-ACT-02",
+          "action_text": "If the shutdown happened in very cold weather, bring the device back into normal operating temperatures between 0 and 35 degrees Celsius.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "applicable_sub_intents": [
+            "unexpected_shutdown"
+          ],
+          "applicable_symptoms": [
+            "device shuts down unexpectedly with remaining battery charge",
+            "device turns off abruptly when opening camera or heavy apps",
+            "device shuts off outdoors in cold weather",
+            "Battery Health displays unexpected shutdown performance management message"
+          ],
+          "prerequisites": [
+            "Shutdown occurred in very cold weather"
+          ],
+          "safety_warnings": [
+            "Do not continue forcing restarts or using a device that shuts down alongside extreme heat, swelling, or electrical anomalies."
+          ],
+          "escalation_conditions": [
+            "Repeated unexpected shutdowns caused by degraded battery chemical aging",
+            "Battery Health reports degraded service status or customer asks about replacement"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-008-ACT-03",
+          "action_text": "Update your device software to the latest release for battery management improvements.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "applicable_sub_intents": [
+            "unexpected_shutdown"
+          ],
+          "applicable_symptoms": [
+            "device shuts down unexpectedly with remaining battery charge",
+            "device turns off abruptly when opening camera or heavy apps",
+            "device shuts off outdoors in cold weather",
+            "Battery Health displays unexpected shutdown performance management message"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Do not continue forcing restarts or using a device that shuts down alongside extreme heat, swelling, or electrical anomalies."
+          ],
+          "escalation_conditions": [
+            "Repeated unexpected shutdowns caused by degraded battery chemical aging",
+            "Battery Health reports degraded service status or customer asks about replacement"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-008-ACT-04",
+          "action_text": "As a battery chemically ages it may become unable to deliver peak power demands, triggering performance management to prevent shutdowns; if unexpected shutdowns continue, contact Apple Support for battery service evaluation.",
+          "statement_type": "general_explanation",
+          "applicable_devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "applicable_sub_intents": [
+            "unexpected_shutdown"
+          ],
+          "applicable_symptoms": [
+            "device shuts down unexpectedly with remaining battery charge",
+            "device turns off abruptly when opening camera or heavy apps",
+            "device shuts off outdoors in cold weather",
+            "Battery Health displays unexpected shutdown performance management message"
+          ],
+          "prerequisites": [
+            "Unexpected shutdowns continue"
+          ],
+          "safety_warnings": [
+            "Do not continue forcing restarts or using a device that shuts down alongside extreme heat, swelling, or electrical anomalies."
+          ],
+          "escalation_conditions": [
+            "Repeated unexpected shutdowns caused by degraded battery chemical aging",
+            "Battery Health reports degraded service status or customer asks about replacement"
+          ],
+          "safe_for_auto_recommendation": true
+        }
+      ]
+    },
+    {
+      "id": "APPLE-BAT-009",
+      "product": "iPhone",
+      "device_applicability": [
+        "iPhone",
+        "iPad"
+      ],
+      "intent": "battery_charging",
+      "sub_intent": "overheating",
+      "topic": "Manage device overheating and temperature warnings",
+      "title": "If your iPhone or iPad gets too hot or too cold",
+      "keywords": [
+        "overheating",
+        "too hot",
+        "gets hot",
+        "very warm",
+        "temperature warning",
+        "charging stopped temperature",
+        "cool down",
+        "thermal",
+        "hot while charging"
+      ],
+      "supported_symptoms": [
+        "device gets hot while charging or wirelessly charging",
+        "Temperature warning overlay appears on screen",
+        "charging paused because device became too warm",
+        "device gets warm during GPS navigation or heavy apps"
+      ],
+      "guidance": [
+        "Stop using processor-intensive apps, close background tasks, and unplug the device from any charger.",
+        "Remove protective cases that may trap heat and move the device out of direct sunlight or hot cars into an ambient environment between 0 and 35 degrees Celsius.",
+        "If a temperature warning screen appears, turn the device off immediately and allow it to cool down before using or charging it again.",
+        "Temporary warming during initial setup, backup restore, software updates, or wireless charging is normal and should resolve once complete."
+      ],
+      "safety_warnings": [
+        "If overheating occurs together with smoke, a burning smell, sparks, or a swollen case or lifting screen, stop using and charging immediately and escalate to human support."
+      ],
+      "escalation_conditions": [
+        "Smoke, burning smell, sparks, melting, or physical battery deformation",
+        "Severe overheating persists while idle at normal room temperature"
+      ],
+      "source": "https://support.apple.com/en-in/118431",
+      "source_title": "If your iPhone or iPad gets too hot or too cold",
+      "source_references": [
+        "https://support.apple.com/en-in/118431"
+      ],
+      "verification_status": "verified",
+      "approved_actions": [
+        {
+          "action_id": "APPLE-BAT-009-ACT-01",
+          "action_text": "Stop using processor-intensive apps, close background tasks, and unplug the device from any charger.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "applicable_sub_intents": [
+            "overheating"
+          ],
+          "applicable_symptoms": [
+            "device gets hot while charging or wirelessly charging",
+            "Temperature warning overlay appears on screen",
+            "charging paused because device became too warm",
+            "device gets warm during GPS navigation or heavy apps"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "If overheating occurs together with smoke, a burning smell, sparks, or a swollen case or lifting screen, stop using and charging immediately and escalate to human support."
+          ],
+          "escalation_conditions": [
+            "Smoke, burning smell, sparks, melting, or physical battery deformation",
+            "Severe overheating persists while idle at normal room temperature"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-009-ACT-02",
+          "action_text": "Remove protective cases that may trap heat and move the device out of direct sunlight or hot cars into an ambient environment between 0 and 35 degrees Celsius.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "applicable_sub_intents": [
+            "overheating"
+          ],
+          "applicable_symptoms": [
+            "device gets hot while charging or wirelessly charging",
+            "Temperature warning overlay appears on screen",
+            "charging paused because device became too warm",
+            "device gets warm during GPS navigation or heavy apps"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "If overheating occurs together with smoke, a burning smell, sparks, or a swollen case or lifting screen, stop using and charging immediately and escalate to human support."
+          ],
+          "escalation_conditions": [
+            "Smoke, burning smell, sparks, melting, or physical battery deformation",
+            "Severe overheating persists while idle at normal room temperature"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-009-ACT-03",
+          "action_text": "If a temperature warning screen appears, turn the device off immediately and allow it to cool down before using or charging it again.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "applicable_sub_intents": [
+            "overheating"
+          ],
+          "applicable_symptoms": [
+            "device gets hot while charging or wirelessly charging",
+            "Temperature warning overlay appears on screen",
+            "charging paused because device became too warm",
+            "device gets warm during GPS navigation or heavy apps"
+          ],
+          "prerequisites": [
+            "Temperature warning screen appears"
+          ],
+          "safety_warnings": [
+            "If overheating occurs together with smoke, a burning smell, sparks, or a swollen case or lifting screen, stop using and charging immediately and escalate to human support."
+          ],
+          "escalation_conditions": [
+            "Smoke, burning smell, sparks, melting, or physical battery deformation",
+            "Severe overheating persists while idle at normal room temperature"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-009-ACT-04",
+          "action_text": "Temporary warming during initial setup, backup restore, software updates, or wireless charging is normal and should resolve once complete.",
+          "statement_type": "general_explanation",
+          "applicable_devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "applicable_sub_intents": [
+            "overheating"
+          ],
+          "applicable_symptoms": [
+            "device gets hot while charging or wirelessly charging",
+            "Temperature warning overlay appears on screen",
+            "charging paused because device became too warm",
+            "device gets warm during GPS navigation or heavy apps"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "If overheating occurs together with smoke, a burning smell, sparks, or a swollen case or lifting screen, stop using and charging immediately and escalate to human support."
+          ],
+          "escalation_conditions": [
+            "Smoke, burning smell, sparks, melting, or physical battery deformation",
+            "Severe overheating persists while idle at normal room temperature"
+          ],
+          "safe_for_auto_recommendation": true
+        }
+      ]
+    },
+    {
+      "id": "APPLE-BAT-010",
+      "product": "iPhone",
+      "device_applicability": [
+        "iPhone",
+        "iPad",
+        "Mac"
+      ],
+      "intent": "battery_charging",
+      "sub_intent": "battery_health",
+      "topic": "Understand battery percentage drops and automatic recalibration",
+      "title": "Automatic battery health recalibration and maximizing performance",
+      "keywords": [
+        "battery percentage",
+        "percentage jumps",
+        "percentage drop",
+        "recalibration",
+        "calibrate battery",
+        "storage charge",
+        "maximize battery lifespan",
+        "erratic percentage"
+      ],
+      "supported_symptoms": [
+        "battery percentage jumps or drops erratically",
+        "battery health reporting recalibration message",
+        "how to store a device long term or maximize battery lifespan"
+      ],
+      "guidance": [
+        "Modern Apple devices automatically recalibrate maximum capacity and peak performance reporting during regular daily charge cycles rather than requiring manual full-drain cycles.",
+        "Update your device software to the latest release and review Settings > Battery to inspect Battery Health and app usage.",
+        "Keep the device within normal operating temperatures and store devices for long-term storage at around a 50 percent charge rather than fully charged or empty.",
+        "If erratic battery percentage jumps or recalibration warnings persist alongside unexpected shutdowns, contact Apple Support for battery diagnostics."
+      ],
+      "safety_warnings": [],
+      "escalation_conditions": [
+        "Battery health recalibration reports degraded service status",
+        "Persistent sudden percentage drops with unexpected shutdowns"
+      ],
+      "source": "https://support.apple.com/en-il/119954",
+      "source_title": "About recalibration of battery health reporting",
+      "source_references": [
+        "https://support.apple.com/en-il/119954",
+        "https://www.apple.com/in/batteries/maximizing-performance/"
+      ],
+      "verification_status": "verified",
+      "approved_actions": [
+        {
+          "action_id": "APPLE-BAT-010-ACT-01",
+          "action_text": "Modern Apple devices automatically recalibrate maximum capacity and peak performance reporting during regular daily charge cycles rather than requiring manual full-drain cycles.",
+          "statement_type": "general_explanation",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "Mac"
+          ],
+          "applicable_sub_intents": [
+            "battery_health"
+          ],
+          "applicable_symptoms": [
+            "battery percentage jumps or drops erratically",
+            "battery health reporting recalibration message",
+            "how to store a device long term or maximize battery lifespan"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [],
+          "escalation_conditions": [
+            "Battery health recalibration reports degraded service status",
+            "Persistent sudden percentage drops with unexpected shutdowns"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-010-ACT-02",
+          "action_text": "Update your device software to the latest release and review Settings > Battery to inspect Battery Health and app usage.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "Mac"
+          ],
+          "applicable_sub_intents": [
+            "battery_health"
+          ],
+          "applicable_symptoms": [
+            "battery percentage jumps or drops erratically",
+            "battery health reporting recalibration message",
+            "how to store a device long term or maximize battery lifespan"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [],
+          "escalation_conditions": [
+            "Battery health recalibration reports degraded service status",
+            "Persistent sudden percentage drops with unexpected shutdowns"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-010-ACT-03",
+          "action_text": "Keep the device within normal operating temperatures and store devices for long-term storage at around a 50 percent charge rather than fully charged or empty.",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "Mac"
+          ],
+          "applicable_sub_intents": [
+            "battery_health"
+          ],
+          "applicable_symptoms": [
+            "battery percentage jumps or drops erratically",
+            "battery health reporting recalibration message",
+            "how to store a device long term or maximize battery lifespan"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [],
+          "escalation_conditions": [
+            "Battery health recalibration reports degraded service status",
+            "Persistent sudden percentage drops with unexpected shutdowns"
+          ],
+          "safe_for_auto_recommendation": true
+        },
+        {
+          "action_id": "APPLE-BAT-010-ACT-04",
+          "action_text": "If erratic battery percentage jumps or recalibration warnings persist alongside unexpected shutdowns, contact Apple Support for battery diagnostics.",
+          "statement_type": "escalation_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "Mac"
+          ],
+          "applicable_sub_intents": [
+            "battery_health"
+          ],
+          "applicable_symptoms": [
+            "battery percentage jumps or drops erratically",
+            "battery health reporting recalibration message",
+            "how to store a device long term or maximize battery lifespan"
+          ],
+          "prerequisites": [
+            "Erratic battery percentage jumps or recalibration warnings persist alongside unexpected shutdowns"
+          ],
+          "safety_warnings": [],
+          "escalation_conditions": [
+            "Battery health recalibration reports degraded service status",
+            "Persistent sudden percentage drops with unexpected shutdowns"
+          ],
+          "safe_for_auto_recommendation": true
+        }
+      ]
+    },
+    {
+      "id": "APPLE-BAT-011",
+      "product": "iPhone",
+      "device_applicability": [
+        "iPhone",
+        "iPad",
+        "Mac"
+      ],
+      "intent": "battery_charging",
+      "sub_intent": "battery_replacement",
+      "auto_handle_eligible": false,
+      "topic": "Battery replacement and Apple service routing",
+      "title": "About genuine Apple battery replacement and repair routing",
+      "keywords": [
+        "battery replacement",
+        "replace battery",
+        "service pricing",
+        "cost to replace",
+        "swap battery",
+        "new battery",
+        "apple store repair",
+        "service appointment"
+      ],
+      "supported_symptoms": [
+        "customer asks how much battery replacement costs",
+        "customer wants to schedule or book a battery replacement",
+        "customer asks whether they should replace their battery"
+      ],
+      "guidance": [
+        "You can check your current battery maximum capacity and any service recommendation under Settings > Battery > Battery Health (or Battery Health & Charging).",
+        "Apple recommends having lithium-ion batteries serviced only by Apple, an Apple Store, or an Apple Authorized Service Provider using genuine Apple parts.",
+        "Because replacement pricing, warranty eligibility, and service options depend on device model, region, and AppleCare coverage, escalate battery replacement requests to a human support specialist."
+      ],
+      "safety_warnings": [
+        "Improper battery replacement or non-genuine battery parts can pose safety risks including overheating or device damage."
+      ],
+      "escalation_conditions": [
+        "All battery replacement, swap, appointment booking, warranty coverage, and service pricing queries must escalate to human support"
+      ],
+      "source": "https://support.apple.com/en-in/103269",
+      "source_title": "About genuine iPhone batteries and repair service",
+      "source_references": [
+        "https://support.apple.com/en-in/103269",
+        "https://support.apple.com/iphone/repair"
+      ],
+      "verification_status": "verified",
+      "approved_actions": [
+        {
+          "action_id": "APPLE-BAT-011-ACT-01",
+          "action_text": "You can check your current battery maximum capacity and any service recommendation under Settings > Battery > Battery Health (or Battery Health & Charging).",
+          "statement_type": "actionable_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "Mac"
+          ],
+          "applicable_sub_intents": [
+            "battery_replacement"
+          ],
+          "applicable_symptoms": [
+            "customer asks how much battery replacement costs",
+            "customer wants to schedule or book a battery replacement",
+            "customer asks whether they should replace their battery"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Improper battery replacement or non-genuine battery parts can pose safety risks including overheating or device damage."
+          ],
+          "escalation_conditions": [
+            "All battery replacement, swap, appointment booking, warranty coverage, and service pricing queries must escalate to human support"
+          ],
+          "safe_for_auto_recommendation": false
+        },
+        {
+          "action_id": "APPLE-BAT-011-ACT-02",
+          "action_text": "Apple recommends having lithium-ion batteries serviced only by Apple, an Apple Store, or an Apple Authorized Service Provider using genuine Apple parts.",
+          "statement_type": "escalation_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "Mac"
+          ],
+          "applicable_sub_intents": [
+            "battery_replacement"
+          ],
+          "applicable_symptoms": [
+            "customer asks how much battery replacement costs",
+            "customer wants to schedule or book a battery replacement",
+            "customer asks whether they should replace their battery"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Improper battery replacement or non-genuine battery parts can pose safety risks including overheating or device damage."
+          ],
+          "escalation_conditions": [
+            "All battery replacement, swap, appointment booking, warranty coverage, and service pricing queries must escalate to human support"
+          ],
+          "safe_for_auto_recommendation": false
+        },
+        {
+          "action_id": "APPLE-BAT-011-ACT-03",
+          "action_text": "Because replacement pricing, warranty eligibility, and service options depend on device model, region, and AppleCare coverage, escalate battery replacement requests to a human support specialist.",
+          "statement_type": "general_explanation",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "Mac"
+          ],
+          "applicable_sub_intents": [
+            "battery_replacement"
+          ],
+          "applicable_symptoms": [
+            "customer asks how much battery replacement costs",
+            "customer wants to schedule or book a battery replacement",
+            "customer asks whether they should replace their battery"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Improper battery replacement or non-genuine battery parts can pose safety risks including overheating or device damage."
+          ],
+          "escalation_conditions": [
+            "All battery replacement, swap, appointment booking, warranty coverage, and service pricing queries must escalate to human support"
+          ],
+          "safe_for_auto_recommendation": false
+        }
+      ]
+    },
+    {
+      "id": "APPLE-BAT-012",
+      "product": "iPhone",
+      "device_applicability": [
+        "iPhone",
+        "iPad",
+        "Mac",
+        "Apple Watch"
+      ],
+      "intent": "battery_charging",
+      "sub_intent": "other_battery",
+      "auto_handle_eligible": false,
+      "topic": "Swollen battery and physical battery hazard safety",
+      "title": "Physical battery safety and swollen device handling",
+      "keywords": [
+        "swollen battery",
+        "battery swelling",
+        "battery bulge",
+        "bulging",
+        "screen lifting",
+        "smoke",
+        "burning smell",
+        "sparks",
+        "electric shock",
+        "battery leaking",
+        "expanded battery"
+      ],
+      "supported_symptoms": [
+        "battery swelling pushing display or chassis open",
+        "bulging trackpad or lifting screen near the battery",
+        "smoke, sparks, burning odor, electrical shock, or chemical leak from device"
+      ],
+      "guidance": [
+        "Stop using, charging, or attempting to repair the device immediately if you observe battery swelling, a bulging case, a lifting screen, smoke, sparks, leakage, or a burning smell.",
+        "Do not press on, puncture, crush, or expose the swollen or damaged battery to heat.",
+        "Escalate the issue immediately to a human support specialist and arrange professional safety evaluation and disposal through Apple Support or an Apple Authorized Service Provider."
+      ],
+      "safety_warnings": [
+        "Never instruct a customer to continue charging, restarting, or using a device exhibiting physical battery swelling, smoke, sparks, burning odor, or leakage."
+      ],
+      "escalation_conditions": [
+        "Any report of battery swelling, bulging, chassis deformation, screen separation, smoke, fire, sparks, electrical shock, or leakage escalates immediately"
+      ],
+      "source": "https://support.apple.com/en-in/103269",
+      "source_title": "Lithium-ion battery safety and authorized service",
+      "source_references": [
+        "https://support.apple.com/en-in/103269",
+        "https://www.apple.com/batteries/service-and-recycling/"
+      ],
+      "verification_status": "verified",
+      "approved_actions": [
+        {
+          "action_id": "APPLE-BAT-012-ACT-01",
+          "action_text": "Stop using, charging, or attempting to repair the device immediately if you observe battery swelling, a bulging case, a lifting screen, smoke, sparks, leakage, or a burning smell.",
+          "statement_type": "safety_warning",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "Mac",
+            "Apple Watch"
+          ],
+          "applicable_sub_intents": [
+            "other_battery"
+          ],
+          "applicable_symptoms": [
+            "battery swelling pushing display or chassis open",
+            "bulging trackpad or lifting screen near the battery",
+            "smoke, sparks, burning odor, electrical shock, or chemical leak from device"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Never instruct a customer to continue charging, restarting, or using a device exhibiting physical battery swelling, smoke, sparks, burning odor, or leakage."
+          ],
+          "escalation_conditions": [
+            "Any report of battery swelling, bulging, chassis deformation, screen separation, smoke, fire, sparks, electrical shock, or leakage escalates immediately"
+          ],
+          "safe_for_auto_recommendation": false
+        },
+        {
+          "action_id": "APPLE-BAT-012-ACT-02",
+          "action_text": "Do not press on, puncture, crush, or expose the swollen or damaged battery to heat.",
+          "statement_type": "safety_warning",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "Mac",
+            "Apple Watch"
+          ],
+          "applicable_sub_intents": [
+            "other_battery"
+          ],
+          "applicable_symptoms": [
+            "battery swelling pushing display or chassis open",
+            "bulging trackpad or lifting screen near the battery",
+            "smoke, sparks, burning odor, electrical shock, or chemical leak from device"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Never instruct a customer to continue charging, restarting, or using a device exhibiting physical battery swelling, smoke, sparks, burning odor, or leakage."
+          ],
+          "escalation_conditions": [
+            "Any report of battery swelling, bulging, chassis deformation, screen separation, smoke, fire, sparks, electrical shock, or leakage escalates immediately"
+          ],
+          "safe_for_auto_recommendation": false
+        },
+        {
+          "action_id": "APPLE-BAT-012-ACT-03",
+          "action_text": "Escalate the issue immediately to a human support specialist and arrange professional safety evaluation and disposal through Apple Support or an Apple Authorized Service Provider.",
+          "statement_type": "escalation_instruction",
+          "applicable_devices": [
+            "iPhone",
+            "iPad",
+            "Mac",
+            "Apple Watch"
+          ],
+          "applicable_sub_intents": [
+            "other_battery"
+          ],
+          "applicable_symptoms": [
+            "battery swelling pushing display or chassis open",
+            "bulging trackpad or lifting screen near the battery",
+            "smoke, sparks, burning odor, electrical shock, or chemical leak from device"
+          ],
+          "prerequisites": [],
+          "safety_warnings": [
+            "Never instruct a customer to continue charging, restarting, or using a device exhibiting physical battery swelling, smoke, sparks, burning odor, or leakage."
+          ],
+          "escalation_conditions": [
+            "Any report of battery swelling, bulging, chassis deformation, screen separation, smoke, fire, sparks, electrical shock, or leakage escalates immediately"
+          ],
+          "safe_for_auto_recommendation": false
+        }
+      ]
+    }
   ]
 }

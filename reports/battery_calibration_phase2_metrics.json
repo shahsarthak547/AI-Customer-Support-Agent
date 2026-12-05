@@ -1,0 +1,772 @@
+{
+  "scikit_learn_version": "1.8.0",
+  "calibration_method": "sigmoid",
+  "ensemble": false,
+  "brier_score_formula": "(1 / N) * sum_i sum_k (p_{ik} - y_{ik})^2 over K=9 classes (range [0, 2])",
+  "train_rows": 342,
+  "locked_test_rows": 53,
+  "train_class_distribution": {
+    "battery_drain": 80,
+    "not_battery": 117,
+    "charging_issue": 38,
+    "other_battery": 5,
+    "battery_health": 20,
+    "unexpected_shutdown": 15,
+    "low_power_mode": 15,
+    "overheating": 31,
+    "battery_replacement": 21
+  },
+  "inner_cv_folds_per_outer_fold": [
+    {
+      "fold": 1,
+      "min_class_count": 4,
+      "inner_folds": 4
+    },
+    {
+      "fold": 2,
+      "min_class_count": 4,
+      "inner_folds": 4
+    },
+    {
+      "fold": 3,
+      "min_class_count": 4,
+      "inner_folds": 4
+    },
+    {
+      "fold": 4,
+      "min_class_count": 4,
+      "inner_folds": 4
+    },
+    {
+      "fold": 5,
+      "min_class_count": 4,
+      "inner_folds": 4
+    }
+  ],
+  "outer_cv_training_only": {
+    "uncalibrated_3b": {
+      "accuracy": 0.7456140350877193,
+      "macro_f1": 0.6449905932082494,
+      "weighted_f1": 0.7312984013146595,
+      "class_report": {
+        "battery_drain": {
+          "precision": 0.7536231884057971,
+          "recall": 0.65,
+          "f1-score": 0.697986577181208,
+          "support": 80.0
+        },
+        "battery_health": {
+          "precision": 0.95,
+          "recall": 0.95,
+          "f1-score": 0.95,
+          "support": 20.0
+        },
+        "battery_replacement": {
+          "precision": 0.7,
+          "recall": 1.0,
+          "f1-score": 0.8235294117647058,
+          "support": 21.0
+        },
+        "charging_issue": {
+          "precision": 0.7837837837837838,
+          "recall": 0.7631578947368421,
+          "f1-score": 0.7733333333333333,
+          "support": 38.0
+        },
+        "low_power_mode": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1-score": 0.75,
+          "support": 15.0
+        },
+        "not_battery": {
+          "precision": 0.7416666666666667,
+          "recall": 0.7606837606837606,
+          "f1-score": 0.7510548523206751,
+          "support": 117.0
+        },
+        "other_battery": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 5.0
+        },
+        "overheating": {
+          "precision": 0.8,
+          "recall": 0.9032258064516129,
+          "f1-score": 0.8484848484848485,
+          "support": 31.0
+        },
+        "unexpected_shutdown": {
+          "precision": 0.5,
+          "recall": 0.13333333333333333,
+          "f1-score": 0.21052631578947367,
+          "support": 15.0
+        },
+        "accuracy": 0.7456140350877193,
+        "macro avg": {
+          "precision": 0.6476748487618053,
+          "recall": 0.6844889772450611,
+          "f1-score": 0.6449905932082494,
+          "support": 342.0
+        },
+        "weighted avg": {
+          "precision": 0.7363995288194373,
+          "recall": 0.7456140350877193,
+          "f1-score": 0.7312984013146595,
+          "support": 342.0
+        }
+      }
+    },
+    "calibrated_3b": {
+      "accuracy": 0.7368421052631579,
+      "macro_f1": 0.6146738115741006,
+      "weighted_f1": 0.718481002991095,
+      "multiclass_log_loss": 0.7987220911723927,
+      "multiclass_brier_score": 0.37642092178105385,
+      "top1_ece_10bins": 0.06859922631606702,
+      "mean_top1_confidence": 0.6827923309487615,
+      "confidence_when_correct_mean": 0.7181348852499535,
+      "confidence_when_incorrect_mean": 0.5838331789054237,
+      "ece_bins": [
+        {
+          "bin": "[0.2, 0.3)",
+          "count": 1,
+          "mean_confidence": 0.2898,
+          "empirical_accuracy": 1.0
+        },
+        {
+          "bin": "[0.3, 0.4)",
+          "count": 10,
+          "mean_confidence": 0.3612,
+          "empirical_accuracy": 0.3
+        },
+        {
+          "bin": "[0.4, 0.5)",
+          "count": 31,
+          "mean_confidence": 0.4593,
+          "empirical_accuracy": 0.4516
+        },
+        {
+          "bin": "[0.5, 0.6)",
+          "count": 60,
+          "mean_confidence": 0.544,
+          "empirical_accuracy": 0.5167
+        },
+        {
+          "bin": "[0.6, 0.7)",
+          "count": 65,
+          "mean_confidence": 0.655,
+          "empirical_accuracy": 0.7538
+        },
+        {
+          "bin": "[0.7, 0.8)",
+          "count": 89,
+          "mean_confidence": 0.7552,
+          "empirical_accuracy": 0.8427
+        },
+        {
+          "bin": "[0.8, 0.9)",
+          "count": 82,
+          "mean_confidence": 0.8455,
+          "empirical_accuracy": 0.9146
+        },
+        {
+          "bin": "[0.9, 1.0]",
+          "count": 4,
+          "mean_confidence": 0.9051,
+          "empirical_accuracy": 1.0
+        }
+      ],
+      "classwise_calibration": {
+        "battery_drain": {
+          "support": 80,
+          "empirical_prevalence": 0.2339,
+          "mean_predicted_prob": 0.2332,
+          "ovr_brier_score": 0.0915,
+          "reliable_for_binned_curve": true
+        },
+        "battery_health": {
+          "support": 20,
+          "empirical_prevalence": 0.0585,
+          "mean_predicted_prob": 0.0542,
+          "ovr_brier_score": 0.0082,
+          "reliable_for_binned_curve": true
+        },
+        "battery_replacement": {
+          "support": 21,
+          "empirical_prevalence": 0.0614,
+          "mean_predicted_prob": 0.061,
+          "ovr_brier_score": 0.0159,
+          "reliable_for_binned_curve": true
+        },
+        "charging_issue": {
+          "support": 38,
+          "empirical_prevalence": 0.1111,
+          "mean_predicted_prob": 0.1035,
+          "ovr_brier_score": 0.0393,
+          "reliable_for_binned_curve": true
+        },
+        "low_power_mode": {
+          "support": 15,
+          "empirical_prevalence": 0.0439,
+          "mean_predicted_prob": 0.0453,
+          "ovr_brier_score": 0.0191,
+          "reliable_for_binned_curve": false
+        },
+        "not_battery": {
+          "support": 117,
+          "empirical_prevalence": 0.3421,
+          "mean_predicted_prob": 0.3536,
+          "ovr_brier_score": 0.1211,
+          "reliable_for_binned_curve": true
+        },
+        "other_battery": {
+          "support": 5,
+          "empirical_prevalence": 0.0146,
+          "mean_predicted_prob": 0.0169,
+          "ovr_brier_score": 0.0146,
+          "reliable_for_binned_curve": false
+        },
+        "overheating": {
+          "support": 31,
+          "empirical_prevalence": 0.0906,
+          "mean_predicted_prob": 0.0853,
+          "ovr_brier_score": 0.0277,
+          "reliable_for_binned_curve": true
+        },
+        "unexpected_shutdown": {
+          "support": 15,
+          "empirical_prevalence": 0.0439,
+          "mean_predicted_prob": 0.0471,
+          "ovr_brier_score": 0.0391,
+          "reliable_for_binned_curve": false
+        }
+      },
+      "class_report": {
+        "battery_drain": {
+          "precision": 0.7162162162162162,
+          "recall": 0.6625,
+          "f1-score": 0.6883116883116883,
+          "support": 80.0
+        },
+        "battery_health": {
+          "precision": 0.95,
+          "recall": 0.95,
+          "f1-score": 0.95,
+          "support": 20.0
+        },
+        "battery_replacement": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1-score": 0.8571428571428571,
+          "support": 21.0
+        },
+        "charging_issue": {
+          "precision": 0.8181818181818182,
+          "recall": 0.7105263157894737,
+          "f1-score": 0.7605633802816901,
+          "support": 38.0
+        },
+        "low_power_mode": {
+          "precision": 0.5625,
+          "recall": 0.6,
+          "f1-score": 0.5806451612903226,
+          "support": 15.0
+        },
+        "not_battery": {
+          "precision": 0.7058823529411765,
+          "recall": 0.8205128205128205,
+          "f1-score": 0.758893280632411,
+          "support": 117.0
+        },
+        "other_battery": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 5.0
+        },
+        "overheating": {
+          "precision": 0.8125,
+          "recall": 0.8387096774193549,
+          "f1-score": 0.8253968253968254,
+          "support": 31.0
+        },
+        "unexpected_shutdown": {
+          "precision": 0.3333333333333333,
+          "recall": 0.06666666666666667,
+          "f1-score": 0.1111111111111111,
+          "support": 15.0
+        },
+        "accuracy": 0.7368421052631579,
+        "macro avg": {
+          "precision": 0.6276237467413938,
+          "recall": 0.6276572755987017,
+          "f1-score": 0.6146738115741006,
+          "support": 342.0
+        },
+        "weighted avg": {
+          "precision": 0.7144778996559182,
+          "recall": 0.7368421052631579,
+          "f1-score": 0.718481002991095,
+          "support": 342.0
+        }
+      }
+    }
+  },
+  "final_locked_test_evaluation_not_tuning": {
+    "uncalibrated_3b": {
+      "accuracy": 0.6792452830188679,
+      "macro_f1": 0.611296604629938,
+      "weighted_f1": 0.6574756899285201,
+      "class_report": {
+        "battery_drain": {
+          "precision": 0.5833333333333334,
+          "recall": 0.5384615384615384,
+          "f1-score": 0.56,
+          "support": 13.0
+        },
+        "battery_health": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1-score": 0.9090909090909091,
+          "support": 5.0
+        },
+        "battery_replacement": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.8333333333333334,
+          "support": 6.0
+        },
+        "charging_issue": {
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1-score": 0.3333333333333333,
+          "support": 4.0
+        },
+        "low_power_mode": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1-score": 0.8888888888888888,
+          "support": 4.0
+        },
+        "not_battery": {
+          "precision": 0.6363636363636364,
+          "recall": 0.6363636363636364,
+          "f1-score": 0.6363636363636364,
+          "support": 11.0
+        },
+        "other_battery": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "overheating": {
+          "precision": 0.625,
+          "recall": 1.0,
+          "f1-score": 0.7692307692307693,
+          "support": 5.0
+        },
+        "unexpected_shutdown": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "f1-score": 0.5714285714285714,
+          "support": 4.0
+        },
+        "accuracy": 0.6792452830188679,
+        "macro avg": {
+          "precision": 0.6086700336700337,
+          "recall": 0.6397953897953897,
+          "f1-score": 0.611296604629938,
+          "support": 53.0
+        },
+        "weighted avg": {
+          "precision": 0.6555031446540881,
+          "recall": 0.6792452830188679,
+          "f1-score": 0.6574756899285201,
+          "support": 53.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          7,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          1,
+          0,
+          7,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    "calibrated_3b": {
+      "accuracy": 0.7169811320754716,
+      "macro_f1": 0.6285762385762386,
+      "weighted_f1": 0.6950534999591602,
+      "multiclass_log_loss": 0.8825777651849526,
+      "multiclass_brier_score": 0.42421975236014486,
+      "top1_ece_5bins": 0.05526920223496069,
+      "mean_top1_confidence": 0.6763812154056632,
+      "confidence_when_correct_mean": 0.7059108536661801,
+      "confidence_when_incorrect_mean": 0.6015727984790203,
+      "ece_bins": [
+        {
+          "bin": "[0.2, 0.4)",
+          "count": 1,
+          "mean_confidence": 0.3979,
+          "empirical_accuracy": 1.0
+        },
+        {
+          "bin": "[0.4, 0.6)",
+          "count": 18,
+          "mean_confidence": 0.5216,
+          "empirical_accuracy": 0.5
+        },
+        {
+          "bin": "[0.6, 0.8)",
+          "count": 20,
+          "mean_confidence": 0.7002,
+          "empirical_accuracy": 0.75
+        },
+        {
+          "bin": "[0.8, 1.0]",
+          "count": 14,
+          "mean_confidence": 0.8612,
+          "empirical_accuracy": 0.9286
+        }
+      ],
+      "classwise_calibration": {
+        "battery_drain": {
+          "support": 13,
+          "empirical_prevalence": 0.2453,
+          "mean_predicted_prob": 0.2539,
+          "ovr_brier_score": 0.1196,
+          "reliable_for_binned_curve": false
+        },
+        "battery_health": {
+          "support": 5,
+          "empirical_prevalence": 0.0943,
+          "mean_predicted_prob": 0.099,
+          "ovr_brier_score": 0.0072,
+          "reliable_for_binned_curve": false
+        },
+        "battery_replacement": {
+          "support": 6,
+          "empirical_prevalence": 0.1132,
+          "mean_predicted_prob": 0.0844,
+          "ovr_brier_score": 0.0217,
+          "reliable_for_binned_curve": false
+        },
+        "charging_issue": {
+          "support": 4,
+          "empirical_prevalence": 0.0755,
+          "mean_predicted_prob": 0.0622,
+          "ovr_brier_score": 0.0541,
+          "reliable_for_binned_curve": false
+        },
+        "low_power_mode": {
+          "support": 4,
+          "empirical_prevalence": 0.0755,
+          "mean_predicted_prob": 0.0602,
+          "ovr_brier_score": 0.0194,
+          "reliable_for_binned_curve": false
+        },
+        "not_battery": {
+          "support": 11,
+          "empirical_prevalence": 0.2075,
+          "mean_predicted_prob": 0.228,
+          "ovr_brier_score": 0.1143,
+          "reliable_for_binned_curve": false
+        },
+        "other_battery": {
+          "support": 1,
+          "empirical_prevalence": 0.0189,
+          "mean_predicted_prob": 0.0162,
+          "ovr_brier_score": 0.0183,
+          "reliable_for_binned_curve": false
+        },
+        "overheating": {
+          "support": 5,
+          "empirical_prevalence": 0.0943,
+          "mean_predicted_prob": 0.1246,
+          "ovr_brier_score": 0.0223,
+          "reliable_for_binned_curve": false
+        },
+        "unexpected_shutdown": {
+          "support": 4,
+          "empirical_prevalence": 0.0755,
+          "mean_predicted_prob": 0.0716,
+          "ovr_brier_score": 0.0473,
+          "reliable_for_binned_curve": false
+        }
+      },
+      "class_report": {
+        "battery_drain": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6153846153846154,
+          "f1-score": 0.64,
+          "support": 13.0
+        },
+        "battery_health": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1-score": 0.9090909090909091,
+          "support": 5.0
+        },
+        "battery_replacement": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.8333333333333334,
+          "support": 6.0
+        },
+        "charging_issue": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1-score": 0.4,
+          "support": 4.0
+        },
+        "low_power_mode": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1-score": 0.75,
+          "support": 4.0
+        },
+        "not_battery": {
+          "precision": 0.6428571428571429,
+          "recall": 0.8181818181818182,
+          "f1-score": 0.72,
+          "support": 11.0
+        },
+        "other_battery": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "overheating": {
+          "precision": 0.7142857142857143,
+          "recall": 1.0,
+          "f1-score": 0.8333333333333334,
+          "support": 5.0
+        },
+        "unexpected_shutdown": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "f1-score": 0.5714285714285714,
+          "support": 4.0
+        },
+        "accuracy": 0.7169811320754716,
+        "macro avg": {
+          "precision": 0.6785714285714286,
+          "recall": 0.6407666407666408,
+          "f1-score": 0.6285762385762386,
+          "support": 53.0
+        },
+        "weighted avg": {
+          "precision": 0.719676549865229,
+          "recall": 0.7169811320754716,
+          "f1-score": 0.6950534999591602,
+          "support": 53.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          8,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2
+        ]
+      ]
+    }
+  },
+  "artifacts": {
+    "calibrated_model": "models/experiments/exp3b_word_char_domain_linearsvc_calibrated.joblib",
+    "metadata": "models/experiments/exp3b_word_char_domain_linearsvc_calibrated_metadata.json",
+    "reliability_plot_outer_cv": "reports/battery_calibration_reliability_outer_cv.png",
+    "reliability_plot_locked_test": "reports/battery_calibration_reliability_locked_test.png"
+  }
+}

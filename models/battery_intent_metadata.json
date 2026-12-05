@@ -1,0 +1,29 @@
+{
+  "model_type": "LinearSVC",
+  "trained_at": "2026-11-06T20:46:35.832551",
+  "train_rows": 212,
+  "test_rows": 53,
+  "vectorizer_params": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_features": 20000,
+    "stop_words": "english"
+  },
+  "classifier_params": {
+    "C": 0.5,
+    "class_weight": "balanced",
+    "dual": "auto",
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "loss": "squared_hinge",
+    "max_iter": 1000,
+    "multi_class": "ovr",
+    "penalty": "l2",
+    "random_state": null,
+    "tol": 0.0001,
+    "verbose": 0
+  }
+}

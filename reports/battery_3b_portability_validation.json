@@ -1,0 +1,181 @@
+{
+  "artifact_path": "models/experiments/exp3b_word_char_domain_linearsvc_portable.joblib",
+  "fresh_process_load_without_scratch": "PASS",
+  "sys_path_contains_scratch": false,
+  "scratch_modules_loaded": false,
+  "pipeline_steps": [
+    "feats",
+    "clf"
+  ],
+  "custom_class_module_paths": {
+    "word_pipe_prep": "src.ml.battery_features.BatteryTextPreprocessor",
+    "char_pipe_prep": "src.ml.battery_features.BatteryTextPreprocessor",
+    "domain_extractor": "src.ml.battery_features.DomainFeatureExtractor"
+  },
+  "classifier_type": "sklearn.svm._classes.LinearSVC",
+  "classifier_params": {
+    "C": 0.5,
+    "class_weight": "balanced",
+    "max_iter": 4000,
+    "random_state": 42
+  },
+  "has_predict_proba": false,
+  "has_decision_function": true,
+  "classes": [
+    "battery_drain",
+    "battery_health",
+    "battery_replacement",
+    "charging_issue",
+    "low_power_mode",
+    "not_battery",
+    "other_battery",
+    "overheating",
+    "unexpected_shutdown"
+  ],
+  "feature_dimensions": {
+    "word_tfidf": 974,
+    "char_wb_tfidf": 6484,
+    "domain_features": 15,
+    "total_features": 7473,
+    "coef_shape": [
+      9,
+      7473
+    ]
+  },
+  "sample_battery_prediction": "battery_drain",
+  "representative_9_class_tests": [
+    {
+      "expected_intent": "battery_drain",
+      "text": "My iPhone battery drains super fast from 100% to 20% in an hour.",
+      "predicted_label": "battery_drain",
+      "matched_expected": true,
+      "max_decision_margin": 1.0431,
+      "exception": null
+    },
+    {
+      "expected_intent": "battery_health",
+      "text": "How do I check my iPhone battery health and maximum capacity percentage?",
+      "predicted_label": "battery_health",
+      "matched_expected": true,
+      "max_decision_margin": 0.4806,
+      "exception": null
+    },
+    {
+      "expected_intent": "battery_replacement",
+      "text": "How much does an Apple Store battery replacement cost for iPhone 7?",
+      "predicted_label": "battery_replacement",
+      "matched_expected": true,
+      "max_decision_margin": 1.1316,
+      "exception": null
+    },
+    {
+      "expected_intent": "charging_issue",
+      "text": "My iPad will not charge when plugged in and shows accessory not supported.",
+      "predicted_label": "charging_issue",
+      "matched_expected": true,
+      "max_decision_margin": 0.4513,
+      "exception": null
+    },
+    {
+      "expected_intent": "low_power_mode",
+      "text": "Low power mode turns off automatically when my battery hits 80%.",
+      "predicted_label": "low_power_mode",
+      "matched_expected": true,
+      "max_decision_margin": 0.2879,
+      "exception": null
+    },
+    {
+      "expected_intent": "not_battery",
+      "text": "Why did iTunes charge my credit card  twice? And Bluetooth keeps disconnecting.",
+      "predicted_label": "not_battery",
+      "matched_expected": true,
+      "max_decision_margin": 0.7315,
+      "exception": null
+    },
+    {
+      "expected_intent": "other_battery",
+      "text": "My iPhone 8 battery is swelling and bulging and pushing the screen open.",
+      "predicted_label": "battery_drain",
+      "matched_expected": false,
+      "max_decision_margin": -0.3668,
+      "exception": null
+    },
+    {
+      "expected_intent": "overheating",
+      "text": "My iPhone is overheating and burning hot while browsing.",
+      "predicted_label": "overheating",
+      "matched_expected": true,
+      "max_decision_margin": 1.0149,
+      "exception": null
+    },
+    {
+      "expected_intent": "unexpected_shutdown",
+      "text": "My iPhone suddenly shuts down at 45% battery while using the camera.",
+      "predicted_label": "unexpected_shutdown",
+      "matched_expected": true,
+      "max_decision_margin": 0.4765,
+      "exception": null
+    }
+  ],
+  "edge_case_tests": [
+    {
+      "case": "empty_string",
+      "predicted_label": "not_battery",
+      "max_decision_margin": -0.1312,
+      "min_decision_margin": -0.9465,
+      "exception": null
+    },
+    {
+      "case": "whitespace",
+      "predicted_label": "not_battery",
+      "max_decision_margin": -0.1312,
+      "min_decision_margin": -0.9465,
+      "exception": null
+    },
+    {
+      "case": "long_message",
+      "predicted_label": "battery_drain",
+      "max_decision_margin": 1.2509,
+      "min_decision_margin": -1.7263,
+      "exception": null
+    },
+    {
+      "case": "html_entities",
+      "predicted_label": "charging_issue",
+      "max_decision_margin": 0.8329,
+      "min_decision_margin": -1.2934,
+      "exception": null
+    },
+    {
+      "case": "emojis",
+      "predicted_label": "not_battery",
+      "max_decision_margin": -0.1312,
+      "min_decision_margin": -0.9465,
+      "exception": null
+    },
+    {
+      "case": "non_english",
+      "predicted_label": "battery_drain",
+      "max_decision_margin": -0.0089,
+      "min_decision_margin": -1.0871,
+      "exception": null
+    }
+  ],
+  "all_9_classes_reachable_on_combined_395": {
+    "not_battery": 126,
+    "battery_drain": 92,
+    "charging_issue": 41,
+    "overheating": 39,
+    "battery_replacement": 28,
+    "battery_health": 26,
+    "low_power_mode": 20,
+    "unexpected_shutdown": 18,
+    "other_battery": 5
+  },
+  "locked_test_verification": {
+    "n_test": 53,
+    "accuracy": 0.6792452830188679,
+    "macro_f1": 0.611296604629938,
+    "weighted_f1": 0.6574756899285201
+  }
+}

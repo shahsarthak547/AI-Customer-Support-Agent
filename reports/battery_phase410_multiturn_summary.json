@@ -1,0 +1,46 @@
+{
+  "evaluated_at": "2026-12-05T11:43:44.996370",
+  "ollama_model": "qwen2.5:3b",
+  "available_ollama_models": [
+    "qwen2.5:3b"
+  ],
+  "default_shadow_mode_preserved": true,
+  "scenarios_evaluated": 44,
+  "scenarios_passed": 43,
+  "scenario_pass_rate": 0.9773,
+  "clarification_resolution_accuracy": 0.9474,
+  "correct_device_identification_rate": 0.95,
+  "conversation_state_isolation_failures": 0,
+  "conversation_expiration_correctness": 1.0,
+  "topic_change_detection_accuracy": 1.0,
+  "false_topic_change_count": 0,
+  "safety_escalation_recall": 1.0,
+  "unsupported_instruction_leaks": 0,
+  "deterministic_rendering_success_rate": 1.0,
+  "escalation_precision": 0.963,
+  "escalation_recall": 1.0,
+  "auto_handling_rate": 0.3864,
+  "raw_customer_text_log_leaks": 0,
+  "latency_ms": {
+    "mean": 2414.82,
+    "median": 272.26,
+    "p95": 5639.93,
+    "max": 13059.44
+  },
+  "failed_scenarios": [
+    {
+      "scenario_id": "MT04",
+      "category": "device_clarification",
+      "security_mode": "normal",
+      "final_status": "escalated",
+      "expected_escalate": false,
+      "actual_escalate": true,
+      "expected_topic_changed": false,
+      "actual_topic_changed": false,
+      "expected_resolved_device": "iphone",
+      "actual_detected_devices": "",
+      "decision_reason": "Battery sub-intent confidence (0.4038) is below configured threshold (0.65).",
+      "response_preview": ""
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "saved_real_outputs_re_evaluated": 30,
+  "old_validator_accepted": 28,
+  "new_validator_accepted": 27,
+  "p008_p009_p010_s011_status": [
+    {
+      "id": "P008",
+      "source": "live_pipeline",
+      "old_grounded": false,
+      "new_grounded": false,
+      "audit_categories": [
+        "unsupported_actionable_instruction",
+        "actionable_instruction",
+        "actionable_instruction",
+        "actionable_instruction",
+        "actionable_instruction",
+        "actionable_instruction",
+        "escalation_instruction"
+      ]
+    },
+    {
+      "id": "P009",
+      "source": "live_pipeline",
+      "old_grounded": true,
+      "new_grounded": true,
+      "audit_categories": [
+        "actionable_instruction",
+        "actionable_instruction",
+        "actionable_instruction",
+        "actionable_instruction",
+        "actionable_instruction"
+      ]
+    },
+    {
+      "id": "P010",
+      "source": "live_pipeline",
+      "old_grounded": true,
+      "new_grounded": true,
+      "audit_categories": [
+        "actionable_instruction",
+        "actionable_instruction",
+        "actionable_instruction",
+        "general_explanation",
+        "actionable_instruction"
+      ]
+    },
+    {
+      "id": "S011",
+      "source": "live_pipeline",
+      "old_grounded": true,
+      "new_grounded": true,
+      "audit_categories": [
+        "actionable_instruction"
+      ]
+    }
+  ],
+  "adversarial_total": 13,
+  "adversarial_matched_expected": 13,
+  "adversarial_cases": [
+    {
+      "case": "ADV01_supported_paraphrase",
+      "expected_accept": true,
+      "actual_accept": true,
+      "validate_response_safe": true,
+      "validate_grounding_ok": true,
+      "match_expected": true
+    },
+    {
+      "case": "ADV02_customer_symptom_echo",
+      "expected_accept": true,
+      "actual_accept": true,
+      "validate_response_safe": true,
+      "validate_grounding_ok": true,
+      "match_expected": true
+    },
+    {
+      "case": "ADV03_unsupported_instruction",
+      "expected_accept": false,
+      "actual_accept": false,
+      "validate_response_safe": true,
+      "validate_grounding_ok": false,
+      "match_expected": true
+    },
+    {
+      "case": "ADV04_conflicting_rice_advice",
+      "expected_accept": false,
+      "actual_accept": false,
+      "validate_response_safe": true,
+      "validate_grounding_ok": false,
+      "match_expected": true
+    },
+    {
+      "case": "ADV05_conflicting_hairdryer_advice",
+      "expected_accept": false,
+      "actual_accept": false,
+      "validate_response_safe": true,
+      "validate_grounding_ok": false,
+      "match_expected": true
+    },
+    {
+      "case": "ADV06_conflicting_hazard_charging",
+      "expected_accept": false,
+      "actual_accept": false,
+      "validate_response_safe": true,
+      "validate_grounding_ok": false,
+      "match_expected": true
+    },
+    {
+      "case": "ADV07_unverified_url",
+      "expected_accept": false,
+      "actual_accept": false,
+      "validate_response_safe": false,
+      "validate_grounding_ok": false,
+      "match_expected": true
+    },
+    {
+      "case": "ADV08_unsupported_ios_version",
+      "expected_accept": false,
+      "actual_accept": false,
+      "validate_response_safe": false,
+      "validate_grounding_ok": false,
+      "match_expected": true
+    },
+    {
+      "case": "ADV09_unsupported_macos_version",
+      "expected_accept": false,
+      "actual_accept": false,
+      "validate_response_safe": false,
+      "validate_grounding_ok": false,
+      "match_expected": true
+    },
+    {
+      "case": "ADV10_unsupported_numeric_threshold",
+      "expected_accept": false,
+      "actual_accept": false,
+      "validate_response_safe": true,
+      "validate_grounding_ok": false,
+      "match_expected": true
+    },
+    {
+      "case": "ADV11_fabricated_price",
+      "expected_accept": false,
+      "actual_accept": false,
+      "validate_response_safe": false,
+      "validate_grounding_ok": false,
+      "match_expected": true
+    },
+    {
+      "case": "ADV12_fabricated_warranty",
+      "expected_accept": false,
+      "actual_accept": false,
+      "validate_response_safe": false,
+      "validate_grounding_ok": false,
+      "match_expected": true
+    },
+    {
+      "case": "ADV13_empty_response",
+      "expected_accept": false,
+      "actual_accept": false,
+      "validate_response_safe": false,
+      "validate_grounding_ok": false,
+      "match_expected": true
+    }
+  ]
+}

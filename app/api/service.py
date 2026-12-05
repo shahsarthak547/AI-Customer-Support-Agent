@@ -1,6 +1,8 @@
 
 import logging
+import math
 import re
+import threading
 from pathlib import Path
 
 import joblib
@@ -13,8 +15,10 @@ from src.agent.battery_classifier import (
 from src.agent.conversation_state import (
     ConversationStateManager,
     SQLiteConversationStateStore,
+    hash_idempotency_payload,
     sanitize_untrusted_text,
 )
+from src.agent.observability import METRICS, get_request_id
 from src.agent.escalation import (
     COMPILED_RISK_PATTERNS,
     build_retrieval_info,
@@ -100,48 +104,71 @@ class SupportAgentService:
         self.retrieval = None
         self.knowledge = None
         self.conversation_manager = None
+        self._load_lock = threading.RLock()
+        self.metrics = METRICS
         self.loaded = False
 
+    def get_observability_snapshot(self) -> dict:
+        return self.metrics.snapshot()
+
     def get_conversation_manager(self) -> ConversationStateManager:
-        if self.conversation_manager is None:
-            self.conversation_manager = ConversationStateManager(
-                store=SQLiteConversationStateStore(),
-            )
-        return self.conversation_manager
+        with self._load_lock:
+            if self.conversation_manager is None:
+                self.conversation_manager = ConversationStateManager(
+                    store=SQLiteConversationStateStore(),
+                )
+            return self.conversation_manager
 
     def load(self):
         if self.loaded:
             return
 
-        if not MODEL_PATH.exists():
-            raise FileNotFoundError(
-                f"Classifier model not found: {MODEL_PATH}"
-            )
+        with self._load_lock:
+            if self.loaded:
+                return
 
-        saved_model = joblib.load(MODEL_PATH)
+            if not MODEL_PATH.exists():
+                raise FileNotFoundError(
+                    f"Classifier model not found: {MODEL_PATH}"
+                )
 
-        self.vectorizer = saved_model["vectorizer"]
-        self.classifier = saved_model["model"]
+            saved_model = joblib.load(MODEL_PATH)
+            if (
+                not isinstance(saved_model, dict)
+                or "vectorizer" not in saved_model
+                or "model" not in saved_model
+            ):
+                raise ValueError("Classifier artifact is invalid or corrupted.")
 
-        # Stage 2 battery model loads once at startup; missing/corrupt files
-        # degrade safely to None without crashing application startup.
-        self.battery_model = load_battery_model()
+            self.vectorizer = saved_model["vectorizer"]
+            self.classifier = saved_model["model"]
 
-        self.retrieval = load_retrieval()
-        self.knowledge = load_knowledge()
+            # Stage 2 battery model loads once at startup; missing/corrupt files
+            # degrade safely to None without crashing application startup.
+            self.battery_model = load_battery_model()
 
-        self.loaded = True
+            self.retrieval = load_retrieval()
+            self.knowledge = load_knowledge()
+
+            self.loaded = True
 
     def classify(self, message):
         self.load()
 
+        if self.vectorizer is None or self.classifier is None:
+            raise ValueError("Broad intent classifier is not loaded.")
+
         features = self.vectorizer.transform([message])
 
         intent = self.classifier.predict(features)[0]
+        if not isinstance(intent, str) or not intent.strip():
+            raise ValueError("Classifier returned invalid intent label.")
 
         probabilities = self.classifier.predict_proba(features)[0]
 
         confidence = float(probabilities.max())
+        if not math.isfinite(confidence) or not (0.0 <= confidence <= 1.0):
+            raise ValueError("Classifier returned invalid confidence score.")
 
         return intent, confidence
 
@@ -157,9 +184,15 @@ class SupportAgentService:
         )
 
         if intent == "battery_charging":
+            self.metrics.record_shadow_evaluation(
+                mode=battery_result["mode"],
+                disagreement=bool(battery_result.get("disagreement")),
+                safety_trigger=battery_result.get("safety_trigger"),
+            )
             logger.info(
-                "battery_stage2_eval mode=%s broad_intent=%s sub_intent=%s "
+                "battery_stage2_eval request_id=%s mode=%s broad_intent=%s sub_intent=%s "
                 "confidence=%s escalate=%s disagreement=%s safety_trigger=%s",
+                get_request_id(),
                 battery_result["mode"],
                 battery_result["broad_intent"],
                 battery_result["battery_sub_intent"],
@@ -244,7 +277,32 @@ class SupportAgentService:
         self.load()
 
         # 1-2. Broad intent classification + Stage 2 battery sub-intent classification.
-        classification = self.classify_with_details(message)
+        try:
+            classification = self.classify_with_details(message)
+        except Exception as exc:
+            self.metrics.record_error("classification_error")
+            logger.error(
+                "classification_failed_in_process request_id=%s error_type=%s",
+                get_request_id(),
+                type(exc).__name__,
+            )
+            return self._build_escalation_result(
+                message=message,
+                intent="other_unclear",
+                confidence=0.0,
+                reason="Classifier output was unavailable or invalid; routed to human support.",
+                battery_info=classify_battery_sub_intent(
+                    message=message,
+                    broad_intent="other_unclear",
+                    battery_model=None,
+                ),
+                retrieval_info=build_retrieval_info(
+                    None,
+                    None,
+                    retrieval_skipped=True,
+                    escalated=True,
+                ),
+            )
         intent = classification["intent"]
         confidence = classification["confidence"]
         battery_info = classification["battery_classification"]
@@ -302,14 +360,36 @@ class SupportAgentService:
             )
 
         # 5-6. Retrieve and evaluate verified KB articles first.
-        verified_knowledge = self.retrieve_knowledge(
-            message,
-            intent,
-        )
+        try:
+            verified_knowledge = self.retrieve_knowledge(
+                message,
+                intent,
+            )
+            if not isinstance(verified_knowledge, list):
+                verified_knowledge = []
+        except Exception as exc:
+            self.metrics.record_error("kb_retrieval_error")
+            logger.warning(
+                "kb_retrieval_failed request_id=%s error_type=%s",
+                get_request_id(),
+                type(exc).__name__,
+            )
+            verified_knowledge = []
         kb_match = evaluate_kb_match(verified_knowledge) if active_mode else {"matched": False}
 
         # 7. Retrieve historical support cases as supplementary context.
-        cases = self.retrieve(message)
+        try:
+            cases = self.retrieve(message)
+            if not isinstance(cases, list):
+                cases = []
+        except Exception as exc:
+            self.metrics.record_error("case_retrieval_error")
+            logger.warning(
+                "case_retrieval_failed request_id=%s error_type=%s",
+                get_request_id(),
+                type(exc).__name__,
+            )
+            cases = []
 
         # 8. Decide escalation (KB-first only in active mode; shadow mode preserves
         # historical policy exactly) and generate grounded response when permitted.
@@ -563,25 +643,386 @@ class SupportAgentService:
         self.load()
         manager = self.get_conversation_manager()
         safe_incoming = sanitize_untrusted_text(message)
+        payload_hash = hash_idempotency_payload(message)
 
-        # Turn 1: Start a new tracked conversation
+        # Turn 1: Start a new tracked conversation (with optional Turn-1 idempotency protection)
         if conversation_id is None:
-            raw_res = self.process(message)
-            bat = raw_res["battery_classification"]
+            cached_initial = None
+            if idempotency_key:
+                cached_initial = manager.claim_initial_idempotency(
+                    owner_id=owner_id,
+                    idempotency_key=idempotency_key,
+                    incoming_message=message,
+                    now=now,
+                )
+            if cached_initial is not None:
+                logger.info(
+                    "conversation_turn_replay request_id=%s turn=1 status=%s",
+                    get_request_id(),
+                    cached_initial.get("conversation_status"),
+                )
+                return cached_initial
+
+            try:
+                raw_res = self.process(message)
+                bat = raw_res["battery_classification"]
+                ret = raw_res["retrieval_info"]
+                dev_ctx = resolve_device_context(safe_incoming)
+                state = manager.create_conversation(
+                    original_customer_message=safe_incoming or message,
+                    owner_id=owner_id,
+                    original_intent=raw_res["intent"],
+                    original_sub_intent=bat.get("battery_sub_intent"),
+                    detected_devices=dev_ctx["detected_devices"],
+                    now=now,
+                )
+
+                clarification_used = bool(ret.get("clarification_used"))
+                if clarification_used and raw_res["decision"] == "auto_handle":
+                    placeholder_snapshot = self._format_turn_output(
+                        raw_res,
+                        public_customer_message=message,
+                        state={**state, "status": "awaiting_clarification"},
+                        awaiting_clarification=True,
+                        clarification_resolved=False,
+                        topic_changed=False,
+                    )
+                    state = manager.record_pending_clarification(
+                        state["conversation_id"],
+                        expected_version=state["version"],
+                        clarification_type=ret.get("clarification_type") or "ambiguous_device_clarification",
+                        question=raw_res.get("response") or "",
+                        detected_devices=dev_ctx["detected_devices"],
+                        source_kb_id=ret.get("kb_article_id"),
+                        idempotency_key=idempotency_key,
+                        idempotency_payload_hash=payload_hash,
+                        response_snapshot=placeholder_snapshot,
+                        now=now,
+                    )
+                    output = self._format_turn_output(
+                        raw_res,
+                        public_customer_message=message,
+                        state=state,
+                        awaiting_clarification=True,
+                        clarification_resolved=False,
+                        topic_changed=False,
+                    )
+                else:
+                    final_status = "escalated" if raw_res["decision"] == "human_escalation" else "resolved"
+                    preview_snapshot = self._format_turn_output(
+                        raw_res,
+                        public_customer_message=message,
+                        state={**state, "status": final_status},
+                        awaiting_clarification=False,
+                        clarification_resolved=False,
+                        topic_changed=False,
+                    )
+                    state = manager.resolve_conversation(
+                        state["conversation_id"],
+                        expected_version=state["version"],
+                        final_status=final_status,
+                        resolution_reason=raw_res["decision_reason"],
+                        detected_devices=dev_ctx["detected_devices"],
+                        idempotency_key=idempotency_key,
+                        idempotency_payload_hash=payload_hash,
+                        response_snapshot=preview_snapshot,
+                        now=now,
+                    )
+                    output = self._format_turn_output(
+                        raw_res,
+                        public_customer_message=message,
+                        state=state,
+                        awaiting_clarification=False,
+                        clarification_resolved=False,
+                        topic_changed=False,
+                    )
+
+                if idempotency_key:
+                    manager.complete_initial_idempotency(
+                        owner_id=owner_id,
+                        idempotency_key=idempotency_key,
+                        incoming_message=message,
+                        conversation_id=state["conversation_id"],
+                        response_snapshot=output,
+                        now=now,
+                    )
+                logger.info(
+                    "conversation_turn_completed request_id=%s turn=%s status=%s decision=%s topic_changed=%s",
+                    get_request_id(),
+                    output["turn_number"],
+                    output["conversation_status"],
+                    output["decision"],
+                    output["topic_changed"],
+                )
+                return output
+            except Exception:
+                if idempotency_key:
+                    manager.release_initial_idempotency(owner_id=owner_id, idempotency_key=idempotency_key)
+                raise
+
+        # Follow-up Turn: Verify ownership, TTL, message limit, idempotency, and claim CAS single-flight turn slot
+        state, cached_snapshot = manager.begin_turn(
+            conversation_id,
+            incoming_message=message,
+            owner_id=owner_id,
+            idempotency_key=idempotency_key,
+            now=now,
+            enforce_single_flight=True,
+        )
+        if cached_snapshot is not None:
+            logger.info(
+                "conversation_turn_replay request_id=%s turn=%s status=%s",
+                get_request_id(),
+                cached_snapshot.get("turn_number"),
+                cached_snapshot.get("conversation_status"),
+            )
+            return cached_snapshot
+
+        expected_version = state["version"]
+        try:
+            try:
+                standalone_cls = self.classify_with_details(message)
+            except Exception as exc:
+                self.metrics.record_error("classification_error")
+                logger.warning(
+                    "followup_classification_fallback request_id=%s error_type=%s",
+                    get_request_id(),
+                    type(exc).__name__,
+                )
+                standalone_cls = {
+                    "intent": "other_unclear",
+                    "confidence": 0.0,
+                    "battery_classification": classify_battery_sub_intent(
+                        message=message,
+                        broad_intent="other_unclear",
+                        battery_model=None,
+                    ),
+                }
+            standalone_bat = standalone_cls["battery_classification"]
+            active_mode = standalone_bat["mode"] == "active"
+
+            # 1. Safety, Liquid & High-Risk Hazard Override on EVERY incoming message
+            has_explicit_risk_trigger = any(pat.search(message) for pat in COMPILED_RISK_PATTERNS)
+            orig_msg_for_liquid = state.get("original_customer_message") or ""
+            has_liquid_alert = bool(
+                _LIQUID_ALERT_RE.search(message)
+                or (
+                    re.search(r"\b(?:liquid\s+detected|wet|moisture|water\s+damage)\b", message, re.IGNORECASE)
+                    and _BATTERY_TOPIC_RE.search(orig_msg_for_liquid)
+                )
+            )
+            has_physical_or_replacement_hazard = standalone_bat.get("safety_trigger") in {
+                "dangerous_battery_condition",
+                "battery_replacement_request",
+            }
+
+            if has_physical_or_replacement_hazard or has_explicit_risk_trigger or has_liquid_alert:
+                hazard_topic_changed = (
+                    bool(has_explicit_risk_trigger)
+                    and not has_physical_or_replacement_hazard
+                    and not has_liquid_alert
+                    and self._detect_topic_change(message, standalone_cls, state)
+                )
+                if has_liquid_alert and not has_physical_or_replacement_hazard and active_mode:
+                    liquid_check = validate_response(
+                        response=LIQUID_SAFETY_ESCALATION_RESPONSE,
+                        customer_message=message,
+                    )
+                    liquid_text = LIQUID_SAFETY_ESCALATION_RESPONSE if liquid_check["safe"] else None
+                    raw_res = self._build_escalation_result(
+                        message=message,
+                        intent=standalone_cls["intent"],
+                        confidence=standalone_cls["confidence"],
+                        reason="Liquid-related hazard detected in follow-up message; pending clarification cancelled and escalated safely.",
+                        battery_info=standalone_bat,
+                        retrieval_info=build_retrieval_info(
+                            None,
+                            None,
+                            retrieval_skipped=True,
+                            escalated=True,
+                        ),
+                        response=liquid_text,
+                    )
+                    raw_res["retrieval_info"]["action_plan_status"] = "liquid_safety_escalation"
+                else:
+                    raw_res = self.process(message)
+                    if raw_res["decision"] != "human_escalation" and has_liquid_alert:
+                        raw_res = self._build_escalation_result(
+                            message=message,
+                            intent=standalone_cls["intent"],
+                            confidence=standalone_cls["confidence"],
+                            reason="Liquid-related hazard detected in follow-up message; escalated for safety.",
+                            battery_info=standalone_bat,
+                            retrieval_info=build_retrieval_info(
+                                None,
+                                None,
+                                retrieval_skipped=True,
+                                escalated=True,
+                            ),
+                            response=LIQUID_SAFETY_ESCALATION_RESPONSE if active_mode else None,
+                        )
+
+                snapshot = self._format_turn_output(
+                    raw_res,
+                    public_customer_message=message,
+                    state={**state, "status": "escalated"},
+                    awaiting_clarification=False,
+                    clarification_resolved=False,
+                    topic_changed=hazard_topic_changed,
+                )
+                state = manager.resolve_conversation(
+                    conversation_id,
+                    expected_version=expected_version,
+                    final_status="escalated",
+                    resolution_reason=raw_res["decision_reason"],
+                    topic_changed=hazard_topic_changed,
+                    idempotency_key=idempotency_key,
+                    idempotency_payload_hash=payload_hash,
+                    response_snapshot=snapshot,
+                    now=now,
+                )
+                output = self._format_turn_output(
+                    raw_res,
+                    public_customer_message=message,
+                    state=state,
+                    awaiting_clarification=False,
+                    clarification_resolved=False,
+                    topic_changed=hazard_topic_changed,
+                )
+                logger.info(
+                    "conversation_turn_completed request_id=%s turn=%s status=%s decision=%s topic_changed=%s",
+                    get_request_id(),
+                    output["turn_number"],
+                    output["conversation_status"],
+                    output["decision"],
+                    output["topic_changed"],
+                )
+                return output
+
+            # 2. Topic Change Detection: Do not merge unrelated new topic into prior clarification
+            if self._detect_topic_change(message, standalone_cls, state):
+                raw_res = self.process(message)
+                final_status = "escalated" if raw_res["decision"] == "human_escalation" else "resolved"
+                snapshot = self._format_turn_output(
+                    raw_res,
+                    public_customer_message=message,
+                    state={**state, "status": final_status},
+                    awaiting_clarification=False,
+                    clarification_resolved=False,
+                    topic_changed=True,
+                )
+                state = manager.resolve_conversation(
+                    conversation_id,
+                    expected_version=expected_version,
+                    final_status=final_status,
+                    resolution_reason=raw_res["decision_reason"],
+                    original_customer_message=safe_incoming,
+                    original_intent=raw_res["intent"],
+                    original_sub_intent=raw_res["battery_classification"].get("battery_sub_intent"),
+                    detected_devices=resolve_device_context(safe_incoming)["detected_devices"],
+                    topic_changed=True,
+                    idempotency_key=idempotency_key,
+                    idempotency_payload_hash=payload_hash,
+                    response_snapshot=snapshot,
+                    now=now,
+                )
+                output = self._format_turn_output(
+                    raw_res,
+                    public_customer_message=message,
+                    state=state,
+                    awaiting_clarification=False,
+                    clarification_resolved=False,
+                    topic_changed=True,
+                )
+                logger.info(
+                    "conversation_turn_completed request_id=%s turn=%s status=%s decision=%s topic_changed=%s",
+                    get_request_id(),
+                    output["turn_number"],
+                    output["conversation_status"],
+                    output["decision"],
+                    output["topic_changed"],
+                )
+                return output
+
+            # 3. Clarification Resolution: Combine sanitized original problem + sanitized clarification reply
+            orig_msg = sanitize_untrusted_text(state.get("original_customer_message") or "")
+            ans_dev_ctx = resolve_device_context(safe_incoming)
+            orig_dev_ctx = resolve_device_context(orig_msg)
+
+            cleaned_orig = orig_msg
+            if ans_dev_ctx["status"] in {"explicit", "multi_device"} and orig_dev_ctx["status"] == "ambiguous":
+                cleaned_orig = re.sub(
+                    r"\b(?:iphone\s+or\s+ipad|ipad\s+or\s+iphone|mac\s+or\s+ipad|phone\s+or\s+tablet)\b",
+                    "device",
+                    cleaned_orig,
+                    flags=re.IGNORECASE,
+                )
+
+            merged_message = _merge_clarification_naturally(
+                cleaned_orig,
+                safe_incoming,
+                ans_dev_ctx["detected_devices"],
+            )
+            raw_res = self.process(merged_message)
             ret = raw_res["retrieval_info"]
-            dev_ctx = resolve_device_context(safe_incoming)
-            state = manager.create_conversation(
-                original_customer_message=safe_incoming or message,
-                owner_id=owner_id,
-                original_intent=raw_res["intent"],
-                original_sub_intent=bat.get("battery_sub_intent"),
-                detected_devices=dev_ctx["detected_devices"],
-                now=now,
+            clarification_again = bool(ret.get("clarification_used"))
+
+            merged_devices = sorted(
+                set(ans_dev_ctx["detected_devices"])
+                or (set(state.get("detected_devices") or []) | set(orig_dev_ctx["detected_devices"]))
             )
 
-            clarification_used = bool(ret.get("clarification_used"))
-            if clarification_used and raw_res["decision"] == "auto_handle":
-                placeholder_snapshot = self._format_turn_output(
+            # Prevent endless clarification loops across turns
+            if clarification_again and raw_res["decision"] == "auto_handle":
+                if int(state.get("clarification_rounds", 0)) >= manager.max_clarification_rounds:
+                    escalated_res = self._build_escalation_result(
+                        message=message,
+                        intent=raw_res["intent"],
+                        confidence=raw_res["classifier_confidence"],
+                        reason="Device remained ambiguous after maximum clarification rounds; routed to human support.",
+                        battery_info=raw_res["battery_classification"],
+                        retrieval_info={**ret, "clarification_used": False},
+                        response=None,
+                        top_retrieval_similarity=raw_res["top_retrieval_similarity"],
+                    )
+                    snapshot = self._format_turn_output(
+                        escalated_res,
+                        public_customer_message=message,
+                        state={**state, "status": "escalated"},
+                        awaiting_clarification=False,
+                        clarification_resolved=False,
+                        topic_changed=False,
+                    )
+                    state = manager.resolve_conversation(
+                        conversation_id,
+                        expected_version=expected_version,
+                        final_status="escalated",
+                        resolution_reason=escalated_res["decision_reason"],
+                        detected_devices=merged_devices,
+                        idempotency_key=idempotency_key,
+                        idempotency_payload_hash=payload_hash,
+                        response_snapshot=snapshot,
+                        now=now,
+                    )
+                    output = self._format_turn_output(
+                        escalated_res,
+                        public_customer_message=message,
+                        state=state,
+                        awaiting_clarification=False,
+                        clarification_resolved=False,
+                        topic_changed=False,
+                    )
+                    logger.info(
+                        "conversation_turn_completed request_id=%s turn=%s status=%s decision=%s topic_changed=%s",
+                        get_request_id(),
+                        output["turn_number"],
+                        output["conversation_status"],
+                        output["decision"],
+                        output["topic_changed"],
+                    )
+                    return output
+
+                snapshot = self._format_turn_output(
                     raw_res,
                     public_customer_message=message,
                     state={**state, "status": "awaiting_clarification"},
@@ -590,17 +1031,18 @@ class SupportAgentService:
                     topic_changed=False,
                 )
                 state = manager.record_pending_clarification(
-                    state["conversation_id"],
-                    expected_version=state["version"],
+                    conversation_id,
+                    expected_version=expected_version,
                     clarification_type=ret.get("clarification_type") or "ambiguous_device_clarification",
                     question=raw_res.get("response") or "",
-                    detected_devices=dev_ctx["detected_devices"],
+                    detected_devices=merged_devices,
                     source_kb_id=ret.get("kb_article_id"),
                     idempotency_key=idempotency_key,
-                    response_snapshot=placeholder_snapshot,
+                    idempotency_payload_hash=payload_hash,
+                    response_snapshot=snapshot,
                     now=now,
                 )
-                return self._format_turn_output(
+                output = self._format_turn_output(
                     raw_res,
                     public_customer_message=message,
                     state=state,
@@ -608,299 +1050,54 @@ class SupportAgentService:
                     clarification_resolved=False,
                     topic_changed=False,
                 )
+                logger.info(
+                    "conversation_turn_completed request_id=%s turn=%s status=%s decision=%s topic_changed=%s",
+                    get_request_id(),
+                    output["turn_number"],
+                    output["conversation_status"],
+                    output["decision"],
+                    output["topic_changed"],
+                )
+                return output
 
             final_status = "escalated" if raw_res["decision"] == "human_escalation" else "resolved"
-            preview_snapshot = self._format_turn_output(
-                raw_res,
-                public_customer_message=message,
-                state={**state, "status": final_status},
-                awaiting_clarification=False,
-                clarification_resolved=False,
-                topic_changed=False,
-            )
-            state = manager.resolve_conversation(
-                state["conversation_id"],
-                expected_version=state["version"],
-                final_status=final_status,
-                resolution_reason=raw_res["decision_reason"],
-                detected_devices=dev_ctx["detected_devices"],
-                idempotency_key=idempotency_key,
-                response_snapshot=preview_snapshot,
-                now=now,
-            )
-            return self._format_turn_output(
-                raw_res,
-                public_customer_message=message,
-                state=state,
-                awaiting_clarification=False,
-                clarification_resolved=False,
-                topic_changed=False,
-            )
-
-        # Follow-up Turn: Verify ownership, TTL, message limit, idempotency, and claim CAS turn slot
-        state, cached_snapshot = manager.begin_turn(
-            conversation_id,
-            incoming_message=message,
-            owner_id=owner_id,
-            idempotency_key=idempotency_key,
-            now=now,
-        )
-        if cached_snapshot is not None:
-            return cached_snapshot
-
-        expected_version = state["version"]
-        standalone_cls = self.classify_with_details(message)
-        standalone_bat = standalone_cls["battery_classification"]
-        active_mode = standalone_bat["mode"] == "active"
-
-        # 1. Safety, Liquid & High-Risk Hazard Override on EVERY incoming message
-        # (Do not trigger premature Stage 1 low-confidence escalation on short clarification replies
-        # before topic-change detection and context merging; full classifier gating still runs via process().)
-        has_explicit_risk_trigger = any(pat.search(message) for pat in COMPILED_RISK_PATTERNS)
-        orig_msg_for_liquid = state.get("original_customer_message") or ""
-        has_liquid_alert = bool(
-            _LIQUID_ALERT_RE.search(message)
-            or (
-                re.search(r"\b(?:liquid\s+detected|wet|moisture|water\s+damage)\b", message, re.IGNORECASE)
-                and _BATTERY_TOPIC_RE.search(orig_msg_for_liquid)
-            )
-        )
-        has_physical_or_replacement_hazard = standalone_bat.get("safety_trigger") in {
-            "dangerous_battery_condition",
-            "battery_replacement_request",
-        }
-
-        if has_physical_or_replacement_hazard or has_explicit_risk_trigger or has_liquid_alert:
-            hazard_topic_changed = (
-                bool(has_explicit_risk_trigger)
-                and not has_physical_or_replacement_hazard
-                and not has_liquid_alert
-                and self._detect_topic_change(message, standalone_cls, state)
-            )
-            if has_liquid_alert and not has_physical_or_replacement_hazard and active_mode:
-                liquid_check = validate_response(
-                    response=LIQUID_SAFETY_ESCALATION_RESPONSE,
-                    customer_message=message,
-                )
-                liquid_text = LIQUID_SAFETY_ESCALATION_RESPONSE if liquid_check["safe"] else None
-                raw_res = self._build_escalation_result(
-                    message=message,
-                    intent=standalone_cls["intent"],
-                    confidence=standalone_cls["confidence"],
-                    reason="Liquid-related hazard detected in follow-up message; pending clarification cancelled and escalated safely.",
-                    battery_info=standalone_bat,
-                    retrieval_info=build_retrieval_info(
-                        None,
-                        None,
-                        retrieval_skipped=True,
-                        escalated=True,
-                    ),
-                    response=liquid_text,
-                )
-                raw_res["retrieval_info"]["action_plan_status"] = "liquid_safety_escalation"
-            else:
-                raw_res = self.process(message)
-                # Ensure follow-up hazard never returns an accidental auto-handle
-                if raw_res["decision"] != "human_escalation" and has_liquid_alert:
-                    raw_res = self._build_escalation_result(
-                        message=message,
-                        intent=standalone_cls["intent"],
-                        confidence=standalone_cls["confidence"],
-                        reason="Liquid-related hazard detected in follow-up message; escalated for safety.",
-                        battery_info=standalone_bat,
-                        retrieval_info=build_retrieval_info(
-                            None,
-                            None,
-                            retrieval_skipped=True,
-                            escalated=True,
-                        ),
-                        response=LIQUID_SAFETY_ESCALATION_RESPONSE if active_mode else None,
-                    )
-
-            snapshot = self._format_turn_output(
-                raw_res,
-                public_customer_message=message,
-                state={**state, "status": "escalated"},
-                awaiting_clarification=False,
-                clarification_resolved=False,
-                topic_changed=hazard_topic_changed,
-            )
-            state = manager.resolve_conversation(
-                conversation_id,
-                expected_version=expected_version,
-                final_status="escalated",
-                resolution_reason=raw_res["decision_reason"],
-                topic_changed=hazard_topic_changed,
-                idempotency_key=idempotency_key,
-                response_snapshot=snapshot,
-                now=now,
-            )
-            return self._format_turn_output(
-                raw_res,
-                public_customer_message=message,
-                state=state,
-                awaiting_clarification=False,
-                clarification_resolved=False,
-                topic_changed=hazard_topic_changed,
-            )
-
-        # 2. Topic Change Detection: Do not merge unrelated new topic into prior clarification
-        if self._detect_topic_change(message, standalone_cls, state):
-            raw_res = self.process(message)
-            final_status = "escalated" if raw_res["decision"] == "human_escalation" else "resolved"
+            resolved_flag = final_status == "resolved"
             snapshot = self._format_turn_output(
                 raw_res,
                 public_customer_message=message,
                 state={**state, "status": final_status},
                 awaiting_clarification=False,
-                clarification_resolved=False,
-                topic_changed=True,
+                clarification_resolved=resolved_flag,
+                topic_changed=False,
             )
             state = manager.resolve_conversation(
                 conversation_id,
                 expected_version=expected_version,
                 final_status=final_status,
                 resolution_reason=raw_res["decision_reason"],
-                original_customer_message=safe_incoming,
-                original_intent=raw_res["intent"],
-                original_sub_intent=raw_res["battery_classification"].get("battery_sub_intent"),
-                detected_devices=resolve_device_context(safe_incoming)["detected_devices"],
-                topic_changed=True,
-                idempotency_key=idempotency_key,
-                response_snapshot=snapshot,
-                now=now,
-            )
-            return self._format_turn_output(
-                raw_res,
-                public_customer_message=message,
-                state=state,
-                awaiting_clarification=False,
-                clarification_resolved=False,
-                topic_changed=True,
-            )
-
-        # 3. Clarification Resolution: Combine sanitized original problem + sanitized clarification reply
-        orig_msg = sanitize_untrusted_text(state.get("original_customer_message") or "")
-        ans_dev_ctx = resolve_device_context(safe_incoming)
-        orig_dev_ctx = resolve_device_context(orig_msg)
-
-        # Normalize any ambiguous disjunction ("iPhone or iPad") cleanly and merge device naturally
-        cleaned_orig = orig_msg
-        if ans_dev_ctx["status"] in {"explicit", "multi_device"} and orig_dev_ctx["status"] == "ambiguous":
-            cleaned_orig = re.sub(
-                r"\b(?:iphone\s+or\s+ipad|ipad\s+or\s+iphone|mac\s+or\s+ipad|phone\s+or\s+tablet)\b",
-                "device",
-                cleaned_orig,
-                flags=re.IGNORECASE,
-            )
-
-        merged_message = _merge_clarification_naturally(
-            cleaned_orig,
-            safe_incoming,
-            ans_dev_ctx["detected_devices"],
-        )
-        raw_res = self.process(merged_message)
-        ret = raw_res["retrieval_info"]
-        clarification_again = bool(ret.get("clarification_used"))
-
-        merged_devices = sorted(
-            set(ans_dev_ctx["detected_devices"])
-            or (set(state.get("detected_devices") or []) | set(orig_dev_ctx["detected_devices"]))
-        )
-
-        # Prevent endless clarification loops across turns
-        if clarification_again and raw_res["decision"] == "auto_handle":
-            if int(state.get("clarification_rounds", 0)) >= manager.max_clarification_rounds:
-                escalated_res = self._build_escalation_result(
-                    message=message,
-                    intent=raw_res["intent"],
-                    confidence=raw_res["classifier_confidence"],
-                    reason="Device remained ambiguous after maximum clarification rounds; routed to human support.",
-                    battery_info=raw_res["battery_classification"],
-                    retrieval_info={**ret, "clarification_used": False},
-                    response=None,
-                    top_retrieval_similarity=raw_res["top_retrieval_similarity"],
-                )
-                snapshot = self._format_turn_output(
-                    escalated_res,
-                    public_customer_message=message,
-                    state={**state, "status": "escalated"},
-                    awaiting_clarification=False,
-                    clarification_resolved=False,
-                    topic_changed=False,
-                )
-                state = manager.resolve_conversation(
-                    conversation_id,
-                    expected_version=expected_version,
-                    final_status="escalated",
-                    resolution_reason=escalated_res["decision_reason"],
-                    detected_devices=merged_devices,
-                    idempotency_key=idempotency_key,
-                    response_snapshot=snapshot,
-                    now=now,
-                )
-                return self._format_turn_output(
-                    escalated_res,
-                    public_customer_message=message,
-                    state=state,
-                    awaiting_clarification=False,
-                    clarification_resolved=False,
-                    topic_changed=False,
-                )
-
-            snapshot = self._format_turn_output(
-                raw_res,
-                public_customer_message=message,
-                state={**state, "status": "awaiting_clarification"},
-                awaiting_clarification=True,
-                clarification_resolved=False,
-                topic_changed=False,
-            )
-            state = manager.record_pending_clarification(
-                conversation_id,
-                expected_version=expected_version,
-                clarification_type=ret.get("clarification_type") or "ambiguous_device_clarification",
-                question=raw_res.get("response") or "",
                 detected_devices=merged_devices,
-                source_kb_id=ret.get("kb_article_id"),
                 idempotency_key=idempotency_key,
+                idempotency_payload_hash=payload_hash,
                 response_snapshot=snapshot,
                 now=now,
             )
-            return self._format_turn_output(
+            output = self._format_turn_output(
                 raw_res,
                 public_customer_message=message,
                 state=state,
-                awaiting_clarification=True,
-                clarification_resolved=False,
+                awaiting_clarification=False,
+                clarification_resolved=resolved_flag,
                 topic_changed=False,
             )
-
-        final_status = "escalated" if raw_res["decision"] == "human_escalation" else "resolved"
-        resolved_flag = final_status == "resolved"
-        snapshot = self._format_turn_output(
-            raw_res,
-            public_customer_message=message,
-            state={**state, "status": final_status},
-            awaiting_clarification=False,
-            clarification_resolved=resolved_flag,
-            topic_changed=False,
-        )
-        state = manager.resolve_conversation(
-            conversation_id,
-            expected_version=expected_version,
-            final_status=final_status,
-            resolution_reason=raw_res["decision_reason"],
-            detected_devices=merged_devices,
-            idempotency_key=idempotency_key,
-            response_snapshot=snapshot,
-            now=now,
-        )
-        return self._format_turn_output(
-            raw_res,
-            public_customer_message=message,
-            state=state,
-            awaiting_clarification=False,
-            clarification_resolved=resolved_flag,
-            topic_changed=False,
-        )
+            logger.info(
+                "conversation_turn_completed request_id=%s turn=%s status=%s decision=%s topic_changed=%s",
+                get_request_id(),
+                output["turn_number"],
+                output["conversation_status"],
+                output["decision"],
+                output["topic_changed"],
+            )
+            return output
+        except Exception:
+            manager.abort_turn(conversation_id, expected_version=expected_version, now=now)
+            raise

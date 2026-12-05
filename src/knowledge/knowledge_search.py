@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import json
+import logging
 import re
 from pathlib import Path
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+
+logger = logging.getLogger(__name__)
 
 KNOWLEDGE_PATH = Path("src/knowledge/knowledge_base.json")
 
@@ -220,6 +223,21 @@ def calculate_keyword_match(query: str, keywords: list[str]) -> float:
     return best_score
 
 
+def _is_valid_verified_entry(entry: object) -> bool:
+    if not isinstance(entry, dict):
+        return False
+    if entry.get("verification_status") != "verified":
+        return False
+    for key in ("id", "product", "intent", "topic", "source"):
+        val = entry.get(key)
+        if not isinstance(val, str) or not val.strip():
+            return False
+    guidance = entry.get("guidance")
+    if not isinstance(guidance, list) or not any(isinstance(g, str) and g.strip() for g in guidance):
+        return False
+    return True
+
+
 def load_knowledge():
     if not KNOWLEDGE_PATH.exists():
         raise FileNotFoundError(f"Knowledge base not found: {KNOWLEDGE_PATH}")
@@ -227,15 +245,20 @@ def load_knowledge():
     with open(KNOWLEDGE_PATH, "r", encoding="utf-8") as file:
         data = json.load(file)
 
+    if not isinstance(data, dict):
+        raise ValueError("Knowledge base root must be a JSON object.")
+
     entries = data.get("entries", [])
     if not isinstance(entries, list):
         raise ValueError("Knowledge entries must be a list.")
 
-    verified_entries = [
-        entry
-        for entry in entries
-        if isinstance(entry, dict) and entry.get("verification_status") == "verified"
-    ]
+    verified_entries = []
+    for entry in entries:
+        if isinstance(entry, dict) and entry.get("verification_status") == "verified":
+            if _is_valid_verified_entry(entry):
+                verified_entries.append(entry)
+            else:
+                logger.warning("Skipping malformed verified KB entry during load.")
 
     if not verified_entries:
         return {
@@ -286,18 +309,32 @@ def search_knowledge(query: str, knowledge: dict):
     if not isinstance(query, str) or not query.strip():
         return []
 
-    if not knowledge.get("entries"):
+    if not isinstance(knowledge, dict):
+        return []
+
+    entries = knowledge.get("entries")
+    vectorizer = knowledge.get("vectorizer")
+    matrix = knowledge.get("matrix")
+    if not isinstance(entries, list) or not entries or vectorizer is None or matrix is None:
         return []
 
     normalized_query = _document_text_from_normalized(query)
     if not normalized_query:
         return []
 
-    query_vector = knowledge["vectorizer"].transform([normalized_query])
-    similarities = cosine_similarity(query_vector, knowledge["matrix"])[0]
+    try:
+        query_vector = vectorizer.transform([normalized_query])
+        similarities = cosine_similarity(query_vector, matrix)[0]
+    except Exception as exc:
+        logger.warning("KB search failed safely | error_type=%s", type(exc).__name__)
+        return []
 
     candidates = []
-    for index, entry in enumerate(knowledge["entries"]):
+    for index, entry in enumerate(entries):
+        if not _is_valid_verified_entry(entry):
+            continue
+        if index >= len(similarities):
+            break
         similarity = float(similarities[index])
         if similarity < MIN_KNOWLEDGE_SIMILARITY:
             continue

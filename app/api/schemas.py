@@ -1,4 +1,19 @@
+import re
+
 from pydantic import BaseModel, Field, field_validator
+
+_CONTROL_CHAR_RE = re.compile(r"[\x00-\x1f\x7f]")
+
+
+def _validate_optional_identifier(value: str | None, field_name: str) -> str | None:
+    if value is None:
+        return None
+    if _CONTROL_CHAR_RE.search(value):
+        raise ValueError(f"{field_name} contains invalid control characters.")
+    cleaned = value.strip()
+    if not cleaned:
+        raise ValueError(f"{field_name} cannot be blank when provided.")
+    return cleaned
 
 
 class SupportRequest(BaseModel):
@@ -16,6 +31,21 @@ class SupportRequest(BaseModel):
             raise ValueError("Message cannot be empty.")
 
         return value
+
+    @field_validator("conversation_id")
+    @classmethod
+    def validate_conversation_id(cls, value: str | None) -> str | None:
+        return _validate_optional_identifier(value, "conversation_id")
+
+    @field_validator("owner_id")
+    @classmethod
+    def validate_owner_id(cls, value: str | None) -> str | None:
+        return _validate_optional_identifier(value, "owner_id")
+
+    @field_validator("idempotency_key")
+    @classmethod
+    def validate_idempotency_key(cls, value: str | None) -> str | None:
+        return _validate_optional_identifier(value, "idempotency_key")
 
 
 class ClassificationResponse(BaseModel):
